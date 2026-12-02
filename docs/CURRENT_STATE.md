@@ -1,16 +1,19 @@
 # Sorting Apocalypse — current development state
 
+**2 December 2026. Economic-cycle publication.** The developer accepted the provisional Kitchen settings and confirmed shorter travel in the compact wing. The published gameplay includes 13 Technical Room Projects and Supply Ledger. F pauses the Project catalogue. The Kitchen panel stays live. Schema 13 uses Kitchen configuration revision 3. Older settings require a confirmed New Run, which retains the incompatible file. [Economic-cycle checkpoint and playtest](testing/2026-12-02-economic-cycle-checkpoint.md)
+
 **15 November 2026. Compact bunker layout — HUMAN-ACCEPTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE.** GDD v0.16 remains the intended-gameplay authority. [Acceptance and main verification](design_history/2026-11-15-compact-bunker-layout-acceptance-and-publication.md) · [Roof-off north-up overview](design_history/media/2026-11-15-compact-bunker-layout-north-up.png)
 
 The developer promoted the Expedition iteration after more than two hours of play and subsequently published it on 14 November. The accepted scope includes full-catalogue acquisition, five provision effects, injury, recruitment, Medical-owned natural recovery and schema 11 with provisional settings. Read-only GitHub verification found `main` at `d242de49441b410c4abb88ab4f7b61971b6424d1` with the real Expedition configuration. [Publication and handoff alignment](design_history/2026-11-14-publication-and-layout-handoff.md) qualifies older dated local/pending notices. [Decision record](design_history/2026-11-13-expedition-outcomes-and-provisioning-decisions.md) · [Technical result](testing/2026-11-13-expedition-outcomes-and-provisioning-result.md)
 
-**18 November 2026. Reactive Medical treatment — HUMAN-PROMOTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE.** The current continuation uses schema 12. [Reactive Medical treatment result](testing/2026-11-18-reactive-medical-treatment-result.md)
+**18 November 2026. Reactive Medical treatment — HUMAN-PROMOTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE.** Medical established schema 12. [Reactive Medical treatment result](testing/2026-11-18-reactive-medical-treatment-result.md)
 
 ## 1. At a glance: approval is not implementation
 
 | Area | Current disposition |
 | --- | --- |
 | GDD v0.16 | **APPROVED IN ITS ENTIRETY** by the developer. Single current authority for intended gameplay, with its provisional and open classifications retained. |
+| Technical Room Projects | Published with the economic cycle. Project-specific verification is recorded in the [19 November result](testing/2026-11-19-technical-room-projects-result.md). |
 | Collection foundation | **HUMAN-ACCEPTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE.** [Result and developer acceptance](testing/2026-11-07-continuous-run-collection-goal-result.md). |
 | M1 / M2 / M3 / M4 | **HUMAN-PROMOTED / PUBLISHED / CLOSED**, each in its accepted bounded scope. No acceptance, publication or re-review backlog is reopened. |
 | Expedition-to-Storage Loop | **HUMAN-ACCEPTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE.** [Technical result and developer acceptance](testing/2026-11-08-expedition-to-storage-loop-result.md). M5’s former combined daily scenario is historical. |
@@ -27,7 +30,7 @@ The developer promoted the Expedition iteration after more than two hours of pla
 
 This file replaces current-facing routing, not historical evidence. The later [MVP/VDD compatibility completion](testing/2026-11-07-mvp-vdd-compatibility-consistency.md) records both targeted master edits and their checks; it does not change the implemented checkpoint. The [approval record](design_history/2026-11-07-gdd-v0.16-approval-and-authority-transition.md) records this task. The complete [pre-adoption CURRENT_STATE snapshot](https://github.com/Navandis/Sorting-apoc-PROTOTYPE/blob/c9f9417a97cf65ef416c58189ca1f741b6a90406/docs/CURRENT_STATE.md), dated validation reports and prior masters remain available. Their then-pending statements do not undo later promotions.
 
-The repository may advance after manual provision. Verify its actual ref and relevant changes before execution; the SHAs above are evidence anchors, never reset targets. Do not create a housekeeping commit merely to remove a time-local pre-publication qualification.
+The verified 2 December gameplay commit is [5f039e2aa699ed4fafc5318107b3bec1006f1088](https://github.com/Navandis/Sorting-apoc-PROTOTYPE/commit/5f039e2aa699ed4fafc5318107b3bec1006f1088). The repository may advance after manual provision. Verify its actual ref and relevant changes before execution; the SHAs above are evidence anchors, never reset targets. Do not create a housekeeping commit merely to remove a time-local pre-publication qualification.
 
 ## 2. Authorities and source roles
 
@@ -54,15 +57,15 @@ The purpose is to restore collecting, hoarding and organizing as the main experi
 | Eligible stock | Valid player storage only. Sorting table, carried items, lift/deposited/waiting cargo and expedition commitments do not count. No requirement to clear requests or other inventory before winning. |
 | Storage experience | Substantial hoard, uneven category accumulation and useful disposal choices. Roughly 80% occupancy is an aspiration, not a second objective or verified balance. Preserve maneuvering room and assisted placement. |
 | Run/time | Active real-world completion time, no calendar/day cycle, no completion deadline or designed terminal failure. Continue after victory or begin an independent run. |
-| Pause | ESC, launch, offline and zoning pause. Kitchen, Dispatch, Fuel and the Incinerator panel and warning stay live. Time acceleration is set aside. Platform timing and modal edges remain open. |
+| Pause | ESC, launch, offline, zoning and the Technical Room catalogue pause the shared clock. Kitchen, Dispatch, Fuel and the Incinerator panel and warning stay live. Time acceleration is set aside. Platform timing and modal edges remain open. |
 | Incinerator | Available from the start at every Fuel reserve tier. F opens the local panel. A distinct E destroys one eligible carried item without output. The live first-use warning is consumed when shown. See GDD §15.3. |
 | Items | Eight shared categories, no first-release dual/multi-use category profiles. Definitions stay stable; buffs affect composition or systems, not silent item Utility/Bulk rewrites. |
 | Preparation | One current team: choose 1–4 Ready scavengers, equip/select destination, explicitly dispatch; optionally repeat consecutively. No prebuilt roster, preparation tabs, parallel prepared loadouts or full-loadout auto-send. |
 | Destinations | Twenty-eight unordered pairs. Dispatch requires two affinities and an available pair. A destination is occupied only while its expedition is away. |
-| Receiving | One exact ordinary-plus-bonus manifest moves through oldest-first admission to one active and two deposited slots. Healthy originals and recruits become Ready on admission. Injured originals enter Medical. Empty returns hand over outside the lift. |
+| Receiving | One exact ordinary-plus-bonus manifest moves through oldest-first admission to one active and two baseline deposited slots (three with Expanded Staging). Healthy originals and recruits become Ready on admission. Injured originals enter Medical. Empty returns hand over outside the lift. |
 | Requests | Kitchen §12 specifies cumulative bounded Food and Hydration demand, active-time grace, proportional carrying relief and sprint restoration on clearance. Fuel uses the separately approved reserve and emergency freight rules in GDD §14. Victory has no service requirement. |
 | Medical | Light and Severe patients recover independently in 120 and 300 active seconds from handover. A selected Medical item shortens current deadlines shortest-first, with spillover and terminal waste. The starting conversion is 10 active seconds per Medical Utility. |
-| Progression/layout | Four-gallery working layout accepted. All installed storage from the beginning remains favored. Production capacity and roster, carrying/expedition/information improvements and Workshop/Training retain separate design scope. |
+| Progression/layout | Four-gallery working layout accepted. All installed storage from the beginning remains favored. The thirteen optional Projects are installed locally. Release capacity, population pacing and Training retain separate scope. |
 | Information | Goal progress is baseline, never upgrade-gated or disabled by penalties/events. Journal/notification/overview roles survive; a daily report does not. |
 
 Read the GDD for the actual detail and source distinctions. This table is routing, not a substitute specification. No code change follows from it without an agreed task.
@@ -79,7 +82,7 @@ Aim at the Kitchen frontage off Gallery B and press F. Use the wheel or number k
 
 Aim at the existing electrical cabinet right of the Receiving shutter. F inspects and a distinct E supplies the selected carried Fuel. The reserve starts at 55/60 and consumes one Utility per 30 active seconds. Below 15, each eligible delivery waits 60 active seconds before ARRIVAL. [Fuel technical result and developer acceptance](testing/2026-11-11-fuel-reserve-emergency-freight-result.md)
 
-The current Medical build uses schema 12 under `user://saves/collection/`. Ordered treatment receipts preserve consumed items and reconstruct effective recovery and Ready availability from handover. Continue starts with service panels closed. Confirmed New Run repoints the slot and keeps incompatible snapshots, including schema 11. Save & Exit, 60-active-second attempts and first victory use the existing service. [Reactive Medical treatment result](testing/2026-11-18-reactive-medical-treatment-result.md)
+The published Technical Room build uses schema 13 under `user://saves/collection/`. Ordered treatment receipts preserve consumed items and reconstruct effective recovery and Ready availability from handover. Continue starts with service panels closed. Confirmed New Run repoints the slot and keeps incompatible snapshots, including schemas 11 and 12. Save & Exit, 60-active-second attempts and first victory use the existing service. [Reactive Medical treatment result](testing/2026-11-18-reactive-medical-treatment-result.md)
 
 Standalone F6 retains the authoring palette and canonical UID `uid://bljf1nlhijej`. The [original expedition result](testing/2026-11-08-expedition-to-storage-loop-result.md) preserves the superseded mechanical pool and its original acceptance; the [current outcome result](testing/2026-11-13-expedition-outcomes-and-provisioning-result.md) records full-catalogue behavior and the later human acceptance. The [accepted foundation result](testing/2026-11-07-continuous-run-collection-goal-result.md) preserves the exact two-haul fixture evidence.
 
@@ -101,7 +104,7 @@ Promoted foundations include representative carrying/storage/retrieval, zoning, 
 
 Automatic storage searches matching category then General, preferring compatible stacks within each tier; erased cells are disabled. Manual placement may ignore category mismatch but not disabled cells. Zoning does not move existing objects. Unit-owned Front and ItemDefinition canonical +Z Front are distinct from the separate 90-degree packing turn. Stack headroom is 95%; singletons use full physical clearance. No arbitrary floor dropping, general rigid-body piles, multi-column support packing or automatic global repacking is introduced.
 
-The saved `DevelopmentSetup/SeedItems` palette in `wing_gameplay.tscn` remains the authoring authority, distinct from the frozen M4 starting manifest and fixed twelve-host regression fixture. The wing has sixteen ordinary functional storage surfaces, including the developer-positionable temporary Gallery B four-level ModularRack and independent FixedLadder. Receiving-private surfaces do not add ordinary player storage.
+The saved `DevelopmentSetup/SeedItems` palette in `wing_gameplay.tscn` remains the authoring authority, distinct from the frozen M4 starting manifest and fixed twelve-host regression fixture. The wing has 44 ordinary functional storage surfaces, including eight temporary four-level modular racks with independent ladders across Galleries A–D. Receiving-private surfaces do not add ordinary player storage.
 
 Developer authoring owns furniture, placement, dimensions, per-edge insets, level distribution, Front and ladder access. Judge visibility, reach, lighting, obstruction and approach together. Open modular shelves are the backbone; deep wall storage and opaque units have context-specific limits. The 1.80 m camera and 2.8 m ceiling observations were trials, not production changes. Fixed ladders do not authorize jumping, general climbing, sliding ladders, fall systems or shelf-top traversal. Full 0/90/180/270 display rotation and crouch remain separate questions.
 
@@ -125,7 +128,7 @@ OPEN waits for every active item to be successfully removed. Last TAKE starts cl
 
 Exact outcome content belongs upstream. Receiving may arrange/present but may not add filler, omit awkward items, replace, reroll or bias a haul. Content and accepted placement commitment remain distinct. Repeated seeds do not reuse item identity. Private surfaces are TAKE-only: no PUT, zoning, labels, manual placement, ordinary storage registration, grid or fixture prompt. Front crates/rear pallets and legal stack TAKE/compression remain; no fixture starts empty and emptied fixtures remain through retirement.
 
-The published implementation uses the exact BARE production route. Receiving tries legal same-group appends first, then legal mixed top-appends, then empty placement within the applicable surface routing. The saved commitment records which removed items served as bases so Continue can restore the same compacted position. Schema 10 introduced this removal history and the revised physical-content fingerprint. Schema 12 retains these contracts and prior incompatible save files.
+The published implementation uses the exact BARE production route. Receiving tries legal same-group appends first, then legal mixed top-appends, then empty placement within the applicable surface routing. The saved commitment records which removed items served as bases so Continue can restore the same compacted position. Schema 10 introduced this removal history and the revised physical-content fingerprint. Schema 13 retains these contracts and prior incompatible save files.
 
 The developer deferred the canonical 157-Bulk meat-and-mice area overrun and the long-object failure at the planner's attempt limit. The exact witnesses remain available for later targeted work. Keep exact cargo and safe rejection when preparation fails. Any player-facing fallback needs its own decision.
 
@@ -169,7 +172,7 @@ Systems MVP §16 remains the full CF-01–CF-24 register. This entry-point updat
 | CF-06–CF-12 | Retain current interfaces/art evidence and renderer/content/ergonomics debt. No fresh fixes or approvals are claimed. |
 | CF-13 | Continuous durability remains future and must use coherent existing ownership. |
 | CF-14–CF-15 | Real Expedition outcomes and Medical-owned natural recovery are human-promoted, published and closed in their bounded scope. The developer accepted reactive treatment on 18 November. Release tuning and long-run population pacing remain open. |
-| CF-16–CF-17 | Single-item Incinerator disposal is accepted. Continuous Kitchen is human-promoted, published and closed. GDD §14 governs the Fuel slice. Other conversions, Workshop, labels and progression require separate scopes. [Developer acceptance and close-out](testing/2026-11-09-continuous-kitchen-service-result.md) |
+| CF-16–CF-17 | Single-item Incinerator disposal is accepted. Continuous Kitchen is human-promoted, published and closed. GDD §14 governs the Fuel slice. All 13 Technical Room Projects and Supply Ledger are implemented and published. Other conversions, labels and release progression retain separate scope. [Developer acceptance and close-out](testing/2026-11-09-continuous-kitchen-service-result.md) |
 | CF-18–CF-19 | Preserve explicit interaction deferrals; economy, loot bounds and routes now serve the collection objective. |
 | CF-20–CF-24 | Retain adjacent art work, measured limitations, saved/runtime distinctions, authoring and source/license safeguards. |
 
@@ -181,11 +184,11 @@ The old Fuel/locker maintenance, EAF1 WallGrazing repair, R-01–R-03 and bounde
 
 ## 10. Execution and next-work boundary
 
-The developer accepted all nine compact-layout slices on 15 November 2026. The asset-equipped authoring checkout is `D:/Godot Projects/Sorting-apoc-PROTOTYPE`. F5 starts the continuing run with schema 12.
+The developer accepted all nine compact-layout slices on 15 November 2026. The asset-equipped authoring checkout is `D:/Godot Projects/Sorting-apoc-PROTOTYPE`. F5 starts the continuing run with schema 13.
 
-The accepted wing runs from Receiving and Dispatch through shortened Backlog and Sorting into Main Storage. A–D remain, including the shared A/B circulation and C–D link. Medical and Kitchen have separate approaches, Workshop leads west to Salvager, Incinerator branches directly south from Main Storage, and the straight 3 m eastern link reaches Bunker Ops. The working Fuel cabinet is in Receiving.
+The accepted wing runs from Receiving and Dispatch through shortened Backlog and Sorting into Main Storage. A–D remain, including the shared A/B circulation and C–D link. Medical and Kitchen have separate approaches, the Technical Room leads west to the retained Salvager spur, Incinerator branches directly south from Main Storage, and the straight 3 m eastern link reaches Bunker Ops. The working Fuel cabinet is in Receiving.
 
-The current roster is four qualifying units, 16 surfaces, 3,463 cells, one independent ladder, four Sorting tables and 44 seed hosts and registrations. [Nine-slice technical result](testing/2026-11-14-compact-bunker-layout-result.md) · [Roof-off north-up overview](design_history/media/2026-11-15-compact-bunker-layout-north-up.png)
+The current roster is 11 qualifying units, 44 surfaces, 8,643 cells, eight independent ladders, four Sorting tables and 44 seed hosts and registrations. [Nine-slice technical result](testing/2026-11-14-compact-bunker-layout-result.md) · [Roof-off north-up overview](design_history/media/2026-11-15-compact-bunker-layout-north-up.png)
 
 Use the accepted scene as the baseline for later materials, lighting, furnishing and focused playtest adjustments. Starting stock, final capacity, progression, integrated economy and remaining service mechanics retain separate scope. Further work begins with an agreed brief.
 

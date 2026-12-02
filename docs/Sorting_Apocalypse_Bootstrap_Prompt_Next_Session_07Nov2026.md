@@ -1,10 +1,12 @@
 # Sorting Apocalypse — current ChatGPT conversation bootstrap
 
-**Updated 15 November 2026. Compact bunker layout — HUMAN-ACCEPTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE.** [Acceptance and main verification](design_history/2026-11-15-compact-bunker-layout-acceptance-and-publication.md) · [Roof-off north-up overview](design_history/media/2026-11-15-compact-bunker-layout-north-up.png)
+**2 December 2026. Economic-cycle publication.** The developer accepted the provisional Kitchen settings and confirmed shorter travel in the compact wing. The published gameplay includes 13 Technical Room Projects and Supply Ledger. F pauses the Project catalogue. The Kitchen panel stays live. Schema 13 uses Kitchen configuration revision 3. Older settings require a confirmed New Run, which retains the incompatible file. [Economic-cycle checkpoint and playtest](testing/2026-12-02-economic-cycle-checkpoint.md)
+
+**15 November 2026. Compact bunker layout — HUMAN-ACCEPTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE.** [Acceptance and main verification](design_history/2026-11-15-compact-bunker-layout-acceptance-and-publication.md) · [Roof-off north-up overview](design_history/media/2026-11-15-compact-bunker-layout-north-up.png)
 
 I am continuing **Sorting Apocalypse**, a solo-developed first-person collecting, hoarding and spatial-organizing game. You are taking over after the fundamental collection-goal pivot, implementation and acceptance of the continuous services, and publication of the real Expedition outcomes/provisioning system. **We are no longer designing an endless survival game.** The current goal is how quickly the player can build the required physical stockpile, not how many days they can avoid extinction.
 
-The developer accepted all nine compact-layout slices on 15 November and reactive Medical treatment on 18 November 2026. F5 launches schema 12 in the asset-equipped checkout at `D:/Godot Projects/Sorting-apoc-PROTOTYPE`. Verify the actual branch before later work. [Reactive Medical treatment result](testing/2026-11-18-reactive-medical-treatment-result.md)
+The developer accepted all nine compact-layout slices on 15 November and reactive Medical treatment on 18 November 2026. The Technical Room uses schema 13 in the asset-equipped checkout at `D:/Godot Projects/Sorting-apoc-PROTOTYPE`. [Technical Room result](testing/2026-11-19-technical-room-projects-result.md) [Reactive Medical treatment result](testing/2026-11-18-reactive-medical-treatment-result.md)
 
 This updates the existing **7 November bootstrap in place**, retaining its filename so current repository links continue to work. It supersedes earlier editions of that conversation entry and the 25 October/14 October operational handoffs. The old documents remain historical evidence, not active ADR-first, engineering-review-first or publication work orders.
 
@@ -22,7 +24,7 @@ This is a **ChatGPT collaboration handoff**, not a Codex implementation brief, p
 | Receiving mixed stacking and Fedora adoption | Human-approved, published and closed in bounded scopes. Same-group-first, Receiving-only mixed stacking; Fedora scale **0.897**, Footprint **3×3×1**, Bulk **2**. |
 | Real Expedition outcomes and provisioning | **HUMAN-PROMOTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE.** Full active catalogue, all five effects, real injuries/recruitment, Medical-owned natural recovery and schema 11. Developer played for more than two hours without observed functional issues. |
 | Medical | **HUMAN-PROMOTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE.** Independent natural recovery, whole-item reactive treatment and schema-12 continuation. The 10-seconds-per-Utility rate is provisional. [Reactive Medical treatment result](testing/2026-11-18-reactive-medical-treatment-result.md) |
-| Workshop and other progression | Still separate design/implementation work. Fuel as an additional Workshop purchase resource is only under consideration. |
+| Technical Room Projects | Published with all 13 one-time Projects and Supply Ledger. One Project consumes whole Fuel and Electronics items and earns powered active time. [Approved catalogue and Ledger rules](design_history/2026-11-19-technical-room-projects-decisions.md) |
 | Current layout and next work | All nine slices accepted. VDD v0.12 owns the four-gallery layout. Future work has its own scope. [Acceptance and main verification](design_history/2026-11-15-compact-bunker-layout-acceptance-and-publication.md) |
 
 ## 1. Roles and working method
@@ -91,7 +93,7 @@ No dead end means an ordinary route back to progress remains, not guaranteed qui
 
 ### Kitchen — reactive cumulative demand, already implemented
 
-An independent Kitchen timing stream chooses the first and subsequent intervals in **180–300 active seconds**, anchored to scheduled triggers, never payment. Each event proposes **60–80 total Food/Hydration Utility**, with the larger proposed lane no more than 1.25 times the smaller. Separate category balances form one obligation. There is one **60-second grace period** on opening; additions do not reset it, and overdue additions increase the penalty immediately.
+An independent Kitchen timing stream chooses the first and subsequent intervals in **240–360 active seconds**, anchored to scheduled triggers, never payment. Each event proposes **45–60 total Food/Hydration Utility**, with the larger proposed lane no more than 1.25 times the smaller. Separate category balances form one obligation. There is one **60-second grace period** on opening; additions do not reset it, and overdue additions increase the penalty immediately.
 
 Outstanding Utility is capped at **105**. Additions are clipped to available headroom; overflow is discarded, not banked. Cap-blocked events are consumed and the schedule continues. Each **three outstanding Utility means one percentage point** of carrying loss, capped at **35%**. Normal player capacity is **22**, so maximum penalty leaves `floor(22 × .65) = 14` Bulk. Partial credited contributions proportionally relieve capacity loss; sprint returns only when both balances clear. Ordinary walking speed is unchanged.
 
@@ -99,11 +101,11 @@ Existing carried goods are grandfathered when the limit falls; no forced deletio
 
 ### Fuel — proactive reserve, not another recurring request system
 
-Reserve starts **55/60**, drains continuously at **one Utility per 30 active seconds**, and never becomes negative. Fixed operating thresholds are **45, 30 and 15 Utility**. Environmental light-strength multipliers are **1.000 / 0.835 / 0.670 / 0.500**. Below 45 Salvager permission is off; below 30 Workshop permission is also off; those facilities' actual mechanics remain future work. These fixed thresholds are not stretched by later tank-capacity upgrades.
+Reserve starts **55/60**, drains continuously at **one Utility per 30 active seconds**, and never becomes negative. Fixed operating thresholds are **45, 30 and 15 Utility**. Environmental light-strength multipliers are **1.000 / 0.835 / 0.670 / 0.500**. Project work needs reserve 30 or higher. Fuel Tank Refitting adds 20 headroom and keeps these absolute thresholds.
 
 Below 15, each otherwise-ready delivery waits **60 active seconds before ARRIVAL**. The wait starts only when cargo exists and the preceding turnaround is complete; unloading and empty idle do not bank waiting credit. A top-up below 15 retains the deadline; reaching at least 15 removes the restriction and starts the eligible load once. Already-started cycles finish normally, preserving audiovisual timing. At zero, emergency freight remains possible. There are no greyout episodes, overlapping timers, Fuel debt, threshold bonuses or renewed grace periods.
 
-CRT text is green for normal and orange for emergency freight, with explicit mode/waiting information; essential UI is not dimmed. Physical refuelling uses the **temporary cabinet beside the lift**, with whole-item fractional headroom credit and waste. Its convenient position is not a finalized production location. Consumption/tank upgrades remain Workshop candidates.
+CRT text is green for normal and orange for emergency freight, with explicit mode/waiting information; essential UI is not dimmed. Physical refuelling uses the **temporary cabinet beside the lift**, with whole-item fractional headroom credit and waste. Its convenient position is not a finalized production location. Fuel Tank Refitting raises capacity to 80.
 
 ### Incinerator — deliberate disposal
 
@@ -137,11 +139,11 @@ Injury and recruitment are **independent**. An injured original can recruit; inj
 
 ### Handover and recovery
 
-Receiving accepts one active plus **two deposited FIFO** batches, with upstream Awaiting Lift beyond that capacity. A nonempty expedition releases its destination at return, but personnel stay unavailable until the exact cargo is admitted to an active/deposited slot. Admission completes handover even if emergency freight has not begun descending. Healthy originals and recruits become Ready; injured originals enter Medical as patients. Empty combined manifests hand over at return without using a slot or starting an empty lift trip.
+Receiving accepts one active plus **two deposited FIFO** batches (three with Expanded Staging), with upstream Awaiting Lift beyond that capacity. A nonempty expedition releases its destination at return, but personnel stay unavailable until the exact cargo is admitted to an active/deposited slot. Admission completes handover even if emergency freight has not begun descending. Healthy originals and recruits become Ready; injured originals enter Medical as patients. Empty combined manifests hand over at return without using a slot or starting an empty lift trip.
 
-Medical owns **120-second Light / 300-second Severe natural recovery**. Independent timers start at handover and advance in active time. At the frontage, F opens the panel. Use the wheel or number keys to select a carried item, then press a fresh E to treat. The provisional rate is **10 seconds per Medical Utility**. The same budget shortens the shortest timer first, spills over to subsequent patients and discards final excess. Each completion releases one scavenger immediately to Ready. Schema 12 replays treatment receipts to restore exact recovery and personnel availability. Confirmed New Run preserves incompatible snapshots.
+Medical owns **120-second Light / 300-second Severe natural recovery**. Independent timers start at handover and advance in active time. At the frontage, F opens the panel. Use the wheel or number keys to select a carried item, then press a fresh E to treat. The provisional rate is **10 seconds per Medical Utility**. The same budget shortens the shortest timer first, spills over to subsequent patients and discards final excess. Each completion releases one scavenger immediately to Ready. Schema 13 replays treatment receipts to restore exact recovery and personnel availability. Confirmed New Run preserves incompatible snapshots.
 
-Workshop remains a one-time upgrade-purchase direction, with work taking time and power permission able to pause progress rather than erase it. Electronics is no longer a recurring Ops demand. Adding Fuel to some Workshop costs is a new option under consideration, not approved. Rations, Salvager conversion, Training and final progression are separate work. These must not be implemented merely to begin layout design.
+The Technical Room offers thirteen finite Projects. F pauses the run. A fresh E consumes one eligible item. Full funding starts work automatically while powered. The external HUD reports progress. Supply Ledger shows all presented and consumed Utility since New Run, including activity before its purchase. Rations, Training, release balance and the future furnishing of the retained Salvager spur remain separate.
 
 ### Exact presentation and accepted improvements
 
@@ -182,7 +184,7 @@ The developer's **more-than-two-hour sustained playtest** found no bugs or funct
 
 The observed reinforcing cycle was: long routes → slower unloading/provisioning → supply pressure → loss of sprint and carrying capacity → more trips → further congestion. This is a reported interaction, not a measurement isolating each cause. Shorter routes may improve throughput but also enable more dispatches; do not promise layout alone resolves the economy.
 
-Fuel's high-end catalogue mix and Weapons/bonus acquisition are **suspected contributors**, not a proven diagnosis. Fuel alongside Electronics for some Workshop upgrades is **under consideration**, not a newly approved sink. Do not respond by immediately lowering Fuel Utility, raising reserve consumption, reducing Kitchen requests or changing expedition durations.
+Fuel's high-end catalogue mix and Weapons/bonus acquisition are **suspected contributors**, not a proven diagnosis. The 19 November Project decision subsequently approved Fuel and Electronics as the two funding lanes. Do not respond by immediately lowering Fuel Utility, raising reserve consumption, reducing Kitchen requests or changing expedition durations.
 
 **The developer accepted the compact layout after all nine walkthroughs.** Earlier transit observations informed the geometry work. Final economy, Food/Hydration pressure, Fuel surplus and workload remain subjects for representative integrated play. [Nine-slice technical result](testing/2026-11-14-compact-bunker-layout-result.md)
 
@@ -190,7 +192,7 @@ Fuel's high-end catalogue mix and Weapons/bonus acquisition are **suspected cont
 
 ```text
 Repository: Navandis/Sorting-apoc-PROTOTYPE
-Read-only handoff anchor: d242de49441b410c4abb88ab4f7b61971b6424d1 (14 November 2026)
+Verified gameplay commit: 5f039e2aa699ed4fafc5318107b3bec1006f1088 (2 December 2026)
 Historical Expedition retest checkout:
   C:/Users/Boschetar/Documents/ChatGPT/Sorting Apocalypse - Prototype/Expedition
 Current asset-equipped layout authoring checkout on main:
@@ -217,7 +219,7 @@ Known debt includes synchronous autosaves and large-stock cost, release durabili
 
 ## 10. Accepted compact layout and future work
 
-The accepted wing runs from Receiving and Dispatch through shortened Backlog and Sorting into Main Storage. A–D remain, including the shared A/B circulation and C–D link. Medical and Kitchen have separate approaches, Workshop leads west to Salvager, Incinerator branches directly south from Main Storage, and the straight 3 m eastern link reaches Bunker Ops. The working Fuel cabinet is in Receiving.
+The accepted wing runs from Receiving and Dispatch through shortened Backlog and Sorting into Main Storage. A–D remain, including the shared A/B circulation and C–D link. Medical and Kitchen have separate approaches, the Technical Room leads west to the retained Salvager spur, Incinerator branches directly south from Main Storage, and the straight 3 m eastern link reaches Bunker Ops. The working Fuel cabinet is in Receiving.
 
 The actual whole-wing plan is a roof-off diagnostic. Normal player views keep ceilings, and the existing authored Receiving installation retains its scoped visual acceptance. The current layout preserves the physical storage roster and the lift-alert sightline from Sorting.
 
@@ -227,13 +229,13 @@ Use the accepted scene as the baseline for later materials, lighting, furnishing
 
 Read the current entry points and the relevant GDD v0.16 and VDD v0.12 sections. Use the layout close-out and Expedition playtest records for provenance. Verify accessible repository state before making local or published claims.
 
-Start from the developer’s requested task. Treat schema 12, the published Medical implementation, the promoted Expedition outcomes and the compact layout as established. Workshop remains the next separate service scope. Medical release tuning and save performance remain deferred. Ask about missing details only when they affect the requested scope.
+The economic-cycle checkpoint includes verified Technical Room Projects and the developer-accepted Kitchen settings. Medical, Expedition outcomes and the compact layout retain their published acceptances. Release tuning and large-stock save performance remain deferred.
 
 ## 12. Provenance and maintenance
 
 The 15 November revision followed the 14 November Expedition handoff and the developer’s acceptance of Slice 9. The earlier approval records, playtest evidence and authority boundaries retain their original dates. [Acceptance and main verification](design_history/2026-11-15-compact-bunker-layout-acceptance-and-publication.md)
 
-The filename retains its 7 November date for link stability. The current edition includes the 18 November 2026 Medical acceptance.
+The filename retains its 7 November date for link stability. This edition includes the 2 December economic-cycle checkpoint.
 
 Use the acceptance and publication records for main verification and the technical result for measured outcomes. Release balance, furnishing and durability retain separate scopes.
 

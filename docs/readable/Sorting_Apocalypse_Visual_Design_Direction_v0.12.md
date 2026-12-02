@@ -1,6 +1,6 @@
 # Sorting Apocalypse Visual Design & World-Building Direction v0.12
 
-> Generated text, tables and images from the DOCX master. 15 November 2026 layout revision. Edit the DOCX first. Pagination, running headers/footers and visual styling are omitted.
+> Generated text, tables and images from the DOCX master. 2 December 2026 authoring checkpoint. Edit the DOCX first. Pagination, running headers/footers and visual styling are omitted.
 
 SORTING APOCALYPSE
 
@@ -13,7 +13,7 @@ Unfinished / decommissioned underground service-level bunker
 
 Receiving mood references - useful for layering, warmth, material contrast and functional composition. Wear/grime is an upper bound, not the production target.
 
-Version 0.12 | 15 November 2026 | Accepted compact bunker layout
+Version 0.12 | Compact layout accepted 15 November | Economic-cycle checkpoint 2 December 2026
 
 Visual and spatial master for the accepted 15 November bunker. GDD v0.16 governs intended gameplay and Systems MVP v0.5 records implementation. The 14 October visual approval and the 7 November compatibility pass retain their dated scopes.
 
@@ -175,7 +175,7 @@ Warm-to-neutral light should dominate ordinary occupied areas. Cooler fluorescen
 - Sorting: comfortable work lighting with good monitor/surface readability and warmer local task sources.
 - Storage: calm, legible shelf illumination; avoid deep item-obscuring shadows.
 - Medical Supply Anteroom: somewhat brighter/neutral, but never overexposed clinical white.
-- Workshop/service leg: more directional industrial sources, still avoiding blanket harshness.
+- Technical Room/service leg: more directional industrial sources, still avoiding blanket harshness.
 - Unused/dead branches: reduced coverage, spill light, failed/absent fixtures, but not horror-game blackness.
 
 Architecture stays mostly neutral: concrete grey, dirty off-white/cream, faded green/blue, dark steel, oxidized metal, plywood/wood, and safety yellow. Strong color belongs to functional accents, warning lights, facility identity, loot, and restrained Quartermaster labeling.
@@ -312,7 +312,7 @@ The accepted work stance retains a partial westward view of the lift through Bac
 The sorting table and carried bundle remain legal temporary staging but do not count toward the stored-Utility objective. Qualifying storage and its totals are defined by GDD v0.16, not by a furniture model’s appearance. [38]
 
 - Information equipment: wall-mounted or ceiling-hung ordinary monitors beside/above the sorting surface, not on its usable area. Essential eight-category goal progress is baseline and never lost to upgrades, penalties or events. Active elapsed run time replaces a required simulated-day clock. Journal/ledger versus monitor presentation remains open. [38]
-- Spatial relationship: the main body is 10 × 7 m with an 8 × 1.32 m north pocket, for 8.32 m overall depth. The initial 10 × 6 m body gained 1 m to the north after playtesting to restore working space at the desk. The eye-height lift-alert view and the turns toward Storage and Workshop are retained. [39]
+- Spatial relationship: the main body is 10 × 7 m with an 8 × 1.32 m north pocket, for 8.32 m overall depth. The initial 10 × 6 m body gained 1 m to the north after playtesting to restore working space at the desk. The eye-height lift-alert view and the turns toward Storage and Technical Room are retained. [39]
 - Personality: a small sink, auxiliary surface or cabinet can support the Quartermaster’s work. Match the final roster to the accepted working lanes and usable space around the desk.
 - Infrastructure: Restrained; the scene is already information-dense. Quiet wall/ceiling surfaces are valuable.
 - Starting state: Functional but imperfect, reflecting an experienced Quartermaster with established routines and a backlog of “tomorrow” tasks.
@@ -350,14 +350,14 @@ The former night/socket upgrade sequence is historical. The rebuild removed the 
 
 Production starting stock, final usable capacity and the winning assortment remain balance questions. A substantial hoard should leave practical maneuvering space rather than require geometric precision. The illustrative 2,000 Utility per category and roughly 80% occupancy do not specify shelf counts, dimensions or another completion condition. [38]
 
-The accepted census has four qualifying units across A/B/C, 16 surfaces, 3,463 cells, one independent ladder, four Sorting tables and 44 seed hosts and registrations. The storage units retain their dimensions, Front, clearances, identities and positions. [39]
+The current installation has 11 qualifying storage units, 44 surfaces and 8,643 cells across Galleries A–D. Eight temporary four-level racks each have an independent ladder. The scene also has four Sorting tables and 44 registered seed hosts. Extended developer play confirmed that the compact routes reduced repetitive travel. The accepted layout drawing records the 15 November footprint. [39]
 
 ## 16. Dedicated service spaces and inner facility boundaries
 
-| VISIBLE SUPPORT SPACE, UNSEEN STAFFED CORE. Workshop / Kitchen service rooms and the Medical Supply Anteroom are playable; Bunker Ops is an open Transfer Landing. Opaque inner boundaries exclude only the staffed operation, not the support-space footprint. |
+| VISIBLE SUPPORT SPACE, UNSEEN STAFFED CORE. Technical Room / Kitchen service rooms and the Medical Supply Anteroom are playable; Bunker Ops is an open Transfer Landing. Opaque inner boundaries exclude only the staffed operation, not the support-space footprint. |
 | --- |
 
-CONFIRMED  Workshop and Kitchen have dedicated player-accessible service rooms; Medical has a Supply Anteroom. Bunker Ops uses a more open, dedicated Transfer Landing. These are supporting departmental spaces that plausibly need no continuously visible worker, not staffed workplaces emptied of people. Their functions include material handoff, equipment support and limited staging, rather than overflow storage alone. [D16S]
+CONFIRMED  Technical Room and Kitchen have dedicated player-accessible service rooms; Medical has a Supply Anteroom. Bunker Ops uses a more open, dedicated Transfer Landing. These are supporting departmental spaces that plausibly need no continuously visible worker, not staffed workplaces emptied of people. Their functions include material handoff, equipment support and limited staging, rather than overflow storage alone. [D16S]
 
 The staffed fabrication floor, treatment ward, cooking/mess interior and administrative office remain unseen beyond opaque boundaries. The accepted service rooms provide enterable floor for arrival, turning and handoff. Departmental furnishing and delivery choreography remain later design.
 
@@ -371,28 +371,28 @@ The staffed fabrication floor, treatment ward, cooking/mess interior and adminis
 
 ### 16.2 Distinct footprints; bounded implementation scope
 
-Workshop remains broad and distinct, Kitchen carries an elongated east-frontage room, Medical widens west of its approach, and Bunker Ops is a dedicated landing. Their accepted footprints, entry offsets and clearances are in the saved geometry and §39. [A17, 39]
+The Technical Room remains broad and distinct, Kitchen carries an elongated east-frontage room, Medical widens west of its approach, and Bunker Ops is a dedicated landing. Their accepted footprints, entry offsets and clearances are in the saved geometry and §39. [A17, 39]
 
-The accepted wing supports schema-11 continuation, Dispatch, natural recovery, Kitchen, deliberate disposal and the Receiving Fuel cabinet. M1–M4 remain historical fixtures. Final departmental furnishing, handoff choreography and deferred service mechanics retain their owning scopes. [D16S, D17B, 39]
+The accepted wing supports schema-13 continuation, Dispatch, Medical treatment and recovery, Technical Room Projects, Kitchen, deliberate disposal and the Receiving Fuel cabinet. M1–M4 remain historical fixtures. Final departmental furnishing, handoff choreography and deferred service mechanics retain their owning scopes. [D16S, D17B, 39]
 
-Department ownership adds no implicit free Quartermaster capacity, retrievable reserve, automatic submission or autonomous prop handling. The retained physical handoff is irreversible. Request cadence, bounded escalation, treatment, Workshop progress and output timing follow GDD v0.16’s owning sections and open questions, not the former daily equations. [38]
+Department ownership adds no implicit free Quartermaster capacity, retrievable reserve, automatic submission or autonomous prop handling. The retained physical handoff is irreversible. Request cadence, bounded escalation, treatment, Technical Room Project progress and output timing follow GDD v0.16’s owning sections and open questions, not the former daily equations. [38]
 
-## 17. Workshop Service Room / service leg + Salvager
+## 17. Technical Room and retained west spur
 
-Workshop branches south from Sorting through a 5.00 m approach with 3.70 m clear width. Its 84 m² nominal room is approximately 10.03992 × 8.36660 m, with the staffed-core wall and interface on the east. The continuous southern wall and west Salvager exit define the room. [A17, D16-R02, 39]
+Technical Room branches south from Sorting through a 5.00 m approach with 3.70 m clear width. Its 84 m² nominal room is approximately 10.03992 × 8.36660 m, with the staffed-core wall and interface on the east. The continuous southern wall and west Salvager exit define the room. [A17, D16-R02, 39]
 
-Workshop functionality is under redesign. Carrying, expedition and optional information improvements remain candidates; no storage tree, productive-night requirement or construction timing is supplied by the room design. The project roster and any presentation transition require their own decisions. [38]
+The Technical Room coordinates one funded Project at a time. Plans, manuals, tools and a project board can suggest this broader role. Keep the existing east handoff and circulation clear. Final furnishing is deferred. [38]
 
 - Footprint and arrival: preserve an open approach and usable standing and turning space at the east intake and west exit. Keep equipment-support offsets subordinate to clear routes inside the retained shell.
-- Later occupation: Department-owned non-loot equipment and staging can occupy the room's edges. Existing asset families are considered sufficient by the developer; exact selection and furnishing are deferred. Do not fill the main approach corridor to manufacture Workshop identity.
+- Later occupation: Department-owned non-loot equipment and staging can occupy the room's edges. Existing asset families are considered sufficient by the developer; exact selection and furnishing are deferred. Do not fill the main approach corridor to manufacture Technical Room identity.
 - Workmanship: Competent installations using mismatched/scavenged resources. Avoid Mad Max / junk-tech aesthetics.
 - Services: Densest active-area service exposure: electrical feeds, extraction, conduit, sockets, junctions, ventilation, compressed-air-like lines, but still clustered with quiet concrete surfaces retained.
 - Lighting: More industrial/directional than Storage, still avoiding blanket harshness.
 - Audio / staffed-core limit: Later localized service sound can imply work beyond the inner wall. Do not expose an empty staffed production setting or add visible workers, ongoing NPC simulation or a new handling chore. Exact cues remain later scope.
 
-### 17.1 Salvager
+### 17.1 Former Salvager spur
 
-Salvager branches west from Workshop through a 5.60 m straight neck with 3.70 m clear width, then turns south into its retained terminal pocket. The front-operated machine envelope and approach reveal are spatial provisions. Salvager mechanics and final equipment remain open. [A17, D16-R02, 39]
+The inactive west branch runs from the Technical Room through a 5.60 m straight neck with 3.70 m clear width, then turns south into the retained pocket. Its future furnishing is undecided. [A17, D16-R02, 39]
 
 ## 18. Medical Supply Anteroom
 
@@ -462,7 +462,7 @@ Administrator one-way messages can introduce the machine and reinforce the game'
 | Surrendered / junked service route | Physically intact but not worth reclaiming. Broken furniture, obsolete panels, bundled pipe, dead equipment, carts, insulation, fencing, discarded construction material. |
 | Sealed / obsolete access (optional) | Intentional closure of an unused route through an old service door, welded gate, block infill, or plate. Should not read as anti-zombie fortification. |
 
-No abandoned stub is part of the current accepted functional wing. The former Workshop-side continuation was removed completely and must not be restored beside Workshop, Salvager or another service space. Later consider roughly two or three stubs opportunistically, not as a current count, reserved footprint or required task. None may connect directly to or sit immediately adjacent to a departmental service space or the Bunker Ops Transfer Landing. Functional machine spurs and the active settlement door are distinct and remain. [D16-R02, A17]
+No abandoned stub is part of the current accepted functional wing. The former Workshop-side continuation was removed completely and must not be restored beside the Technical Room, its former Salvager spur or another service space. Later consider roughly two or three stubs opportunistically, not as a current count, reserved footprint or required task. None may connect directly to or sit immediately adjacent to a departmental service space or the Bunker Ops Transfer Landing. Functional machine spurs and the active settlement door are distinct and remain. [D16-R02, A17]
 
 - Provide a readable safe-side boundary through architecture, barrier, gate, closure, or debris geometry rather than arbitrary invisible collision where possible.
 - Use heavier wear/neglect here than in active areas, but give each dead end one primary reason for its condition rather than generic destruction.
@@ -476,7 +476,7 @@ The visual world may change at explicitly authorized progression moments without
 Explicit changes must preserve applicable installation contracts: dimensions, level distribution, usable-area insets, semantic Front and occupied-item ownership. A future upgrade may change only its authorized state. Neither a project completion nor a zoning edit silently moves or clears player stock.
 
 - Storage: installed capacity from the start is the favored direction (§15.1). Historical shelf sockets document earlier authoring. The accepted removal applies to the fifth gallery’s dedicated placeholder content. Further furnishings and retained storage use their own placement and ownership rules. [38, 39]
-- The Incinerator operates from the beginning. Salvager repair or unlock timing and presentation remain open. [38]
+- The Incinerator operates from the beginning. The former Salvager pocket remains inactive. [38]
 - Narrative confirmation: Administrator one-way messages can explain upgrades, repairs, tutorial milestones, and operational changes in a practical, familiar tone.
 
 ## 24. Technology and production implications
@@ -559,7 +559,7 @@ HISTORICAL CHECKPOINT. This numbered sequence records the v0.5 path. The storage
 
 6.  Define exact storage upgrade/progression system and whether any specific units can move between authored sockets.
 
-7.  Determine Incinerator and Salvager unlock timing through economy/storage-pressure playtesting.
+7.  Retain the physical Salvager spur for a future furnishing decision.
 
 8.  Define player labeling/category-marking mechanics; keep current art direction limited to diegetic, restrained readability principles.
 
@@ -571,7 +571,7 @@ HISTORICAL CHECKPOINT. This numbered sequence records the v0.5 path. The storage
 
 Sorting Apocalypse presents a small, legible fragment of old underground civil/service infrastructure, occupied and adapted over years. GDD v0.16 makes the physically stored collection the achievement: sorting and hoarding are primary, while requests and expeditions support them. Concrete, masonry, layered repair and competent survivor adaptation remain the visual language. [38]
 
-The accepted compact wing retains the translated Receiving and Dispatch, short Backlog, refined Sorting, four galleries with their C–D link, separate Medical and Kitchen branches, Workshop with a west Salvager turn, direct south Incinerator and a short east link to Ops. The actual roof-off overview and final dimensions are in §39. [39]
+The accepted compact wing retains the translated Receiving and Dispatch, short Backlog, refined Sorting, four galleries with their C–D link, separate Medical and Kitchen branches, the Technical Room with its retained west spur, direct south Incinerator and a short east link to Ops. The actual roof-off overview and final dimensions are in §39. [39]
 
 The bunker becomes richer through player organization and restrained authored history while the shell and working lanes remain legible. Receiving C1, intentional lighting and Stage C in agreed prototype scope are human-promoted/closed. Warm practicals, useful natural shadows, a darker upper envelope, live CRT and localized amber/green W1 support the accepted room. Minor art changes remain ordinary authoring. [37]
 
@@ -588,7 +588,7 @@ For current geometry use the accepted builder, saved scene and roof-off diagnost
 
 | Retained reference element | Current interpretation / explicit correction |
 | --- | --- |
-| Frontage-labelled areas | Workshop / Kitchen: enterable service rooms. Medical: Supply Anteroom. Ops: open Transfer Landing. Operational cores stay beyond new explicit inner boundaries. |
+| Frontage-labelled areas | Technical Room / Kitchen: enterable service rooms. Medical: Supply Anteroom. Ops: open Transfer Landing. Operational cores stay beyond new explicit inner boundaries. |
 | Kitchen and A/B circulation | Kitchen approach connects from B-east. A-east and B-west open to the shared junction; the Medical spur begins beyond it. Previous prose banning Kitchen access through B is superseded; Medical protection remains. |
 | Bunker Ops east edge | The north Ops interface and separate east settlement door remain distinct. The retained landing now joins Main Storage through the straight 3 m link. |
 | Freight / core / gallery outlines | Use the accepted in-engine freight/core/gallery boundaries and sightlines. Stage B now establishes deterministic item presentation and fixture-integrated TAKE reach in the accepted shallow bay. Added production lining thickness still needs a focused clearance review; the retained schematic is not a drainability test. |
@@ -894,7 +894,7 @@ Reconciled owning sections: §1 authority; §§7, 13–14 information and single
 
 ### 38.3 Deliberately unresolved
 
-The accepted geometry and authored light rig remain the baseline. Kitchen and the read-only Medical view use their existing frontages. GDD §14 governs Fuel dimming. Workshop, Rations, Journal and final interface composition retain their GDD scope.
+The accepted geometry and authored lighting remain the baseline. Technical Room Projects open at the existing service counter. Medical and Kitchen keep their separate approaches. GDD §§14–15 govern power and Projects.
 
 The earlier missing-MVP-source limitation is resolved by the developer’s attachment and accompanying Systems MVP v0.5 compatibility update. Both masters’ checks are recorded in docs/testing/2026-11-07-mvp-vdd-compatibility-consistency.md. M1–M4 evidence remains valid; obsolete survival/day assumptions do not override GDD v0.16. No game tests, new promotion, Git write, scene edit or save operation accompanies this completion.
 
@@ -909,7 +909,7 @@ The first four slices retained the Receiving installation and shortened Backlog,
 ### 39.2 Current arrangement and authored bounds
 
 - Receiving and Dispatch move east 6.75 m intact. The Backlog footprint is 6.75 × 5.70 m. Sorting retains its 10 × 7 m body and 8 × 1.32 m north pocket, with optional staging and the W1 sightline.
-- The Main Storage hall is 4.30 m clear in the west and 5.80 m in the east. A/B use shared circulation, with Medical reached from that junction. B leads directly east to Kitchen. C and D retain their short joining route. Workshop branches south from Sorting and Salvager turns south west of Workshop.
+- The Main Storage hall is 4.30 m clear in the west and 5.80 m in the east. A/B use shared circulation, with Medical reached from that junction. B leads directly east to Kitchen. C and D retain their short joining route. The Technical Room branches south from Sorting. The retained west spur turns south to its existing pocket.
 - Medical’s approach is 5.00 m long. Kitchen’s straight approach is 6.035 m long and its east counter faces the playable room. A 3.00 m south corridor leads from Main Storage to the 7 × 7 m Incinerator pocket. A straight 3.00 m east link reaches the 7 × 9 m Ops landing. Ops has a north staffed core and a separate east settlement closure.
 - The nominal floor bounding footprint is 70.25 × 43.3666 m. Modified greybox spaces use floor Y 0, a 3.40 m clear height and 0.30 m structure. Receiving retains its separate 4.20 m volume.
 
@@ -923,6 +923,6 @@ The developer accepted the playable layout, retained interactions and connected 
 
 ### 39.4 Ongoing authoring
 
-The accepted scene is the baseline for later materials, lighting, furnishings and scoped playtest refinements. Final starting stock, capacity, balance, Medical treatment, Workshop/Salvager mechanics and the possible Fuel/Energy conversion retain separate scope. Bunker Ops remains the Transfer Landing and the working Fuel cabinet stays in Receiving.
+The Technical Room is a practical support space for plans, manuals, tools and a material handoff. The Project catalogue uses its existing frontage. The physical Salvager spur and placeholders remain in place. Their future furnishing is undecided. The accepted Receiving installation, rack positions and lighting govern further authoring. The Fuel cabinet remains in Receiving.
 
 [Layout acceptance and publication](../design_history/2026-11-15-compact-bunker-layout-acceptance-and-publication.md) · [Technical result](../testing/2026-11-14-compact-bunker-layout-result.md) · [Original north-up diagnostic](../design_history/media/2026-11-15-compact-bunker-layout-north-up.png)

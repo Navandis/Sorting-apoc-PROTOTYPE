@@ -1,6 +1,6 @@
 <!-- Generated from the approved v0.16 DOCX master. Do not edit independently. -->
 
-> Approved 7 November 2026. Spatial alignment 15 November 2026. Medical decision and acceptance 18 November 2026. Provisional and open gameplay decisions retain their original status.
+> Approved 7 November 2026. Economic-cycle checkpoint 2 December 2026. Provisional and open gameplay decisions retain their original status.
 
 DESIGN & EVIDENCE SERIES / SUCCESSOR EDITION
 
@@ -10,7 +10,7 @@ PRELIMINARY GAME DESIGN DOCUMENT
 
 Collection, hoarding and spatial organization
 
-Version 0.16  |  Approved 7 November 2026  |  Medical decision 18 November 2026
+Version 0.16  |  Approved 7 November 2026  |  Economic-cycle checkpoint 2 December 2026
 
 > Build the hoard. Organize the space. Keep supplies moving.
 
@@ -22,7 +22,7 @@ The Quartermaster receives, sorts, stores and selectively spends physical loot i
 | --- | --- |
 | Approved input | Developer-approved ADR archive and collection-pivot record dated 5 November, plus the subsequent single-team preparation-panel addendum. |
 | Document status | Approved consolidated successor to GDD v0.15. The developer approved this edition in its entirety; local provisional, open and historical statuses remain. |
-| Implementation baseline | M1–M4 remain human-promoted and published at c9f9417. The accepted schema-12 Medical build uses the four-gallery layout. [LAY15, MED18] |
+| Implementation baseline | M1–M4 remain published at c9f9417. Schema 13 builds on accepted Medical treatment and the compact four-gallery layout with Technical Room Projects and Supply Ledger. [LAY15, MED18] |
 | Delivery scope | Same-edition layout alignment dated 15 November 2026. The DOCX and generated reading copy carry the accepted spatial baseline and the existing gameplay authority. |
 
 The targets of 2,000 Utility per category and roughly 80% storage occupancy are illustrations, not validated balance or extra completion requirements. Undefined replacement mechanics remain explicitly open.
@@ -107,7 +107,7 @@ The original approval-state package provided the approved successor and its rout
 
 [14  Bunker Ops](#s_14_Bunker_Ops)
 
-[15  Salvage, incineration, Workshop and upgrades](#s_15_Salvage_incineration_Workshop_and)
+[15  Incineration, Technical Room and Projects](#s_15_Salvage_incineration_Workshop_and)
 
 [16  Feedback, interface and audio](#s_16_Feedback_interface_and_audio)
 
@@ -246,8 +246,8 @@ Returns provide exact physical assortments through Receiving. The player chooses
 | Sorting table or other defined staging | Supports reorganization without counting toward victory. Staging is optional, not a mandatory processing step. |
 | Expedition loadout | Trades current supplies and outgoing Bulk for future acquisition effectiveness. |
 | Kitchen / Medical / Ops | Supplies an active obligation or treatment; costs stock in exchange for a relevant operational benefit. |
-| Workshop / approved conversion input | Commits physical goods to an optional project or transformation; output and timing need their own rules. |
-| Salvager / incinerator | Converts useful but inconvenient goods into physical intermediate material, or permanently removes them to free space. |
+| Technical Room | Invest one selected whole Electronics or Fuel item in the committed Project. |
+| Incinerator | Destroy one selected item to release working space. |
 
 <a id="s_3_3_Workload_and_self_authored_conge"></a>
 
@@ -285,7 +285,7 @@ Concrete, cement and masonry define the envelope; metal belongs mainly to machin
 
 ### 4.2 Playable domain and unseen inhabitants
 
-Receiving, Backlog, Sorting/Quartermaster Central, main storage, departmental service rooms and machine spurs make up the playable wing. Workshop and Kitchen have enterable support rooms; Medical has a Supply Anteroom; Bunker Ops has a more open Transfer Landing. Staff, patients, diners and the fabrication floor remain behind opaque inner boundaries.
+Receiving, Backlog, Sorting/Quartermaster Central, main storage, departmental service rooms and machine spurs make up the playable wing. The Technical Room and Kitchen have enterable support rooms; Medical has a Supply Anteroom; Bunker Ops has a more open Transfer Landing. Staff, patients, diners and the fabrication floor remain behind opaque inner boundaries.
 
 | **Boundary** | **Meaning** |
 | --- | --- |
@@ -299,7 +299,7 @@ Personnel reach the surface through an unseen route elsewhere. The goods lift is
 
 ### 4.3 Current layout and the pivot’s spatial freedom
 
-The accepted 15 November baseline runs from Receiving and Dispatch through Backlog and Sorting into Main Storage and four galleries, A–D. A and B share circulation to Medical, B-east leads to Kitchen, and C and D retain their short connection. Workshop branches south from Sorting and Salvager turns west. Main Storage leads directly south to Incinerator and east through the short link to Bunker Ops. VDD v0.12 owns the accepted dimensions and spatial rationale. [VDD12]
+The accepted 15 November baseline runs from Receiving and Dispatch through Backlog and Sorting into Main Storage and four galleries, A–D. A and B share circulation to Medical, B-east leads to Kitchen, and C and D retain their short connection. The Technical Room branches south from Sorting. Its west turn retains the physical Salvager spur. Main Storage leads directly south to Incinerator and east through the short link to Bunker Ops. VDD v0.12 owns the accepted dimensions and spatial rationale. [VDD12]
 
 The compact layout reduces repeated transit and concentrates usable storage within the existing collection game. The developer accepted all nine slices, including the playable service branches. Later furnishing, lighting and playtests may motivate small deliberate room adjustments. Measure transit alongside search, reading, handling and organization. Final starting stock, capacity, progression and economy remain open. [LAY15]
 
@@ -338,7 +338,7 @@ Electronics, Food, Fuel, Hydration, Medical, Morale, Protection and Weapons are 
 | Player’s carried bundle / selected held item | No. |
 | Active lift, deposited cargo or waiting expedition | No, even though the cargo is committed and recoverable. |
 | Committed request or loadout input | No. Spending does not create another qualifying reserve. |
-| Machine/project input or output awaiting collection | Not implicitly. Only its later qualifying storage and an explicitly defined Item Category/Utility can count; salvage/output classification remains open. |
+| Machine/project input or output awaiting collection | Only physical items with defined category and Utility count, once placed on qualifying storage. Project funding is spent. |
 | Environmental props / unregistered furniture | No. A visually shelf-like surface does not automatically qualify. |
 
 The implementation must identify qualifying storage deliberately. Category zoning and player labels are not additional score requirements. A legal manual placement in a differently labeled area does not convert the item’s category. Exact classification of future specialist units and conversion outputs belongs to their design, not a guessed furniture tag.
@@ -407,7 +407,7 @@ Basis: [PIV §§2,4,7–10]; [G15 §§5.6,18.5] and [MVP §§6–9,19] for retai
 | Storage Pose and Front | Authored canonical presentation, with +Z item Front aligned to the installation’s Front and a distinct optional packing turn. |
 | Stack support and Auto Group | Authored ability to sit on/support another item and optional strict automatic compatibility class. |
 | Definition and instance identity | Stable type data versus the durable identity of each physical copy. Visual nodes do not create a second copy. |
-| Salvage Yield / conversion metadata | Potential physical output from a defined transformation. This does not reintroduce context-dependent multi-category request use. |
+| Conversion metadata | Any future Ration output needs an explicit item definition and Utility. |
 
 CONFIRMED. Each item has one primary category for first-release systems. Medical remains a collection and destination affinity category. Dispatch uses Morale for recruitment. General remains a universal storage-zone type.
 
@@ -447,7 +447,7 @@ The inherited catalogue deliberately allows a broad useful middle, weak options 
 
 ### 6.6 Conversions and optional instance state
 
-Rations and Salvage remain physical-output concepts. The classification and goal contribution of any output need to be explicit. The single-category decision does not silently settle whether standardized Salvage is an eight-category item, a project-only intermediate or something else. Do not invent a ninth goal or let an abstract currency inflate the stock objective.
+Rations remain a candidate physical output. Define their category and Utility before they can contribute to the collection goal. Salvage production is retired.
 
 Condition/remaining quantity, spoilage and contamination were optional or deferred predecessor ideas. None becomes a requirement merely because it could create inefficient objects. The nightly contamination design cannot be transplanted into a game without nights. Their post-pivot disposition is OPEN / REASSESS; no continuous decay timer, hidden Utility loss or new item-state system is authorized.
 
@@ -562,8 +562,8 @@ Basis: [G15 §§7,18.3]; [MVP §§5–6,16] for transfer/continuation; [VDD §§
 | Kitchen | Food and Hydration; potential physical Rations | Food and Hydration relieve a shared player carrying and sprint penalty. Rations remain an optional future conversion. |
 | Medical | Medical | Medical goods shorten the recovery of admitted patients under §13. The selected whole item is consumed and any excess is wasted. |
 | Bunker Ops | Fuel (possible future Energy framing) | Physical Fuel sustains an active-time reserve. Reserve tiers govern environmental lighting and machinery power. |
-| Workshop | Electronics for one-time purchases. Other materials and Salvage remain open. | Optional lasting improvement purchased with goods that might otherwise support the hoard. |
-| Salvager | Item → physical Salvage | Spatially useful conversion; output grammar and yields remain to revalidate. |
+| Technical Room | Electronics and Fuel fund finite Projects. | Each completed benefit lasts for this run. See §15. |
+| Former Salvager | Physical spur retained. | Its future furnishing is undecided. |
 | Incinerator | Item → no output | Deliberate permanent space release. |
 
 <a id="s_8_2_Shared_selected_item_transaction"></a>
@@ -870,7 +870,7 @@ Basis: [PIV §6]; [ADD] for sequential preparation context; retained [G15 §11],
 
 Kitchen remains the dedicated Food/Hydration consumer, separate from Ops, and may also convert selected Food into standardized physical Rations. Its purpose is to support the operating loop while creating meaningful use for stock that could otherwise count toward victory. It is not a cooking or serving minigame.
 
-Kitchen uses independent active-time demand under §12.2 and affects player logistics. This iteration sets 22 normal player Bulk and retains the six-Utility fixture goal per category.
+Kitchen uses independent active-time demand under §12.2 and affects player logistics. This iteration sets 22 normal player Bulk and retains the six-Utility fixture goal per category. Carry Harness raises normal capacity to 24 before the Kitchen penalty.
 
 <a id="s_12_2_Demand_and_consequences_remain_"></a>
 
@@ -878,7 +878,7 @@ Kitchen uses independent active-time demand under §12.2 and affects player logi
 
 Kitchen maintains one cumulative obligation with separate Food and Hydration balances. Opening from zero starts one 60-active-second grace. Additions join the remaining balances under the same deadline. Further demand increases an overdue penalty immediately. Only clearing both lanes closes the obligation and restores sprint. A later opening starts a fresh grace.
 
-The provisional schedule draws uniform integer intervals of 180–300 active seconds, including the first trigger. Each next trigger is measured from the scheduled event time. Each event draws a uniform total of 60–80 Utility, then a uniform feasible integer Food share. The iteration interprets the 25% gap as larger lane at most 1.25 times smaller lane. Timing and amounts use separate random streams that advance even at the cap. Contributions leave the schedule unchanged. Continue preserves it, including through pauses and offline time. Kitchen stays live after victory.
+Extended developer playtesting found that fulfilling requests left too little Food and Hydration to build up storage. The provisional tuning accepted on 2 December draws the first and each subsequent interval uniformly from 240–360 whole active seconds, measured from run start or the last scheduled event. Each event draws a uniform combined total of 45–60 Utility, then a uniform feasible integer Food share. The iteration interprets the 25% gap as larger lane at most 1.25 times smaller lane. Timing and amounts use separate random streams that advance even at the cap. Contributions leave the schedule unchanged. Continue preserves it, including through pauses and offline time. Kitchen stays live after victory. Resourceful Chef reduces each new proposal before clipping. See §15.5.
 
 After grace, each three outstanding Utility costs one percentage point of normal carrying capacity. Effective capacity is floor(normal capacity × (300 − D) / 300). The cap of 105 Utility gives 35% loss and 14 effective Bulk at normal capacity 22. Overdue demand disables sprint. Additions clip proportionally by whole Utility, assigning largest remainders first and alternating exact ties by event index, odd favoring Food.
 
@@ -918,7 +918,7 @@ Patients remain anonymous. The player selects the Medical item. Medical assigns 
 
 ### 13.2 Preferred simple recovery approach
 
-CONFIRMED FIRST ITERATION. At handover, Light recovery begins with 120 active seconds and Severe with 300. Each patient progresses independently in parallel. Pausing or closing the run suspends active time. Kitchen, Fuel and the availability of other crews leave natural recovery in progress.
+CONFIRMED FIRST ITERATION. At handover, Light recovery begins with 120 active seconds and Severe with 300. Each patient progresses independently in parallel. Pausing or closing the run suspends active time. Kitchen, Fuel and the availability of other crews leave natural recovery in progress. Minor Injury Care and Trauma Care change new admissions to 96 and 240 seconds respectively.
 
 Recovering scavengers are unavailable for preparation until natural recovery or treatment completes their timers. Recovery returns an existing original to Ready once.
 
@@ -961,7 +961,7 @@ Basis: [PIV §§5,7–8]; [G15 §13] for retained anonymous/service-space contex
 
 A new run begins at 55 of 60 Fuel Utility. The reserve falls continuously by one Utility per 30 active seconds and floors at zero. Pause, launch and offline time leave it unchanged. These first-test values are provisional. Fuel can be supplied proactively using the whole selected carried item and ordinary carry limits. Credit caps at the tank capacity and any excess is spent, including fractional credit and waste. Reserve contributes no stored Utility and offers no withdrawal.
 
-The fixed first-test thresholds are 45, 30 and 15 Utility, with equality in the higher band. At 45 or more, environmental lights use their authored strength and Salvager and Workshop have power permission. Below 45, light strength is 0.835 and Salvager loses permission. Below 30, strength is 0.670 and Workshop also loses permission. Below 15, strength is 0.500 and freight enters emergency mode. The two facility permissions are for future systems. UI and indicators retain their authored brightness.
+Fuel thresholds are absolute. At 45 or more, lighting uses authored strength. Below 45 it uses 0.835. Below 30 it uses 0.670 and Project work pauses. Below 15 it uses 0.500 and freight enters emergency mode. Equality belongs to the higher band. UI and indicators retain their authored brightness.
 
 <a id="s_14_2_Lane_consequences_require_redes"></a>
 
@@ -970,7 +970,7 @@ The fixed first-test thresholds are 45, 30 and 15 Utility, with equality in the 
 | **Category** | **Current design direction** | **Current constraint** |
 | --- | --- | --- |
 | Fuel | Environmental dimming and fixed power permissions follow the reserve tiers. | Restore authored light strength at normal power. The Incinerator and ordinary handling remain available. |
-| Electronics | One-time Workshop investment. | Preserve essential goal visibility and baseline information. |
+| Electronics | One-time Technical Room Project funding alongside Fuel. | Preserve essential goal visibility and baseline information. |
 | Morale | Expedition recruitment through Morale. | Up to 5% per original at full Morale. Healthy recruits join at handover. |
 
 Below 15 Utility, an eligible next load waits 60 active seconds before ARRIVAL. Eligibility begins when a valid load is selected and the previous load has completed unloading, closing and full outbound retirement. An empty idle lift accumulates no waiting time. An already-started cycle completes its ordinary cues, motions and TAKE sequence.
@@ -983,7 +983,7 @@ Each wait belongs to its admitted active load. Admission completes normal person
 
 Supplying Ops can compete with retaining category progress or buying an upgrade. That is useful when maintenance earns its resource and handling cost. A short delay while organizing can be reasonable; indefinite neglect should generally be slower or less effective. A player near victory may still choose to tolerate a current penalty rather than spend the final items.
 
-Collection victory depends on live stored Utility. Future tank upgrades would add headroom while keeping the same fixed operating thresholds. The first slice uses a fixed consumption rate. Release balance and upgrades remain open.
+Fuel Tank Refitting adds 20 Utility of headroom. The reserve amount, consumption rate and all operating thresholds stay fixed.
 
 <a id="s_14_4_Administrator_and_spatial_ident"></a>
 
@@ -997,7 +997,7 @@ Basis: [PIV §§2,7,9]; [G15 §14 and §15.10.6] for historical lane/context ref
 
 <a id="s_15_Salvage_incineration_Workshop_and"></a>
 
-## 15. Salvage, incineration, Workshop and upgrades
+## 15. Incineration, Technical Room and Projects
 
 <a id="s_15_1_Choosing_what_not_to_keep"></a>
 
@@ -1007,26 +1007,26 @@ Basis: [PIV §§2,7,9]; [G15 §14 and §15.10.6] for historical lane/context ref
 | --- | --- | --- |
 | Retain / reorganize | Keeps live goal contribution and future options. | Uses limited storage and attention; may displace a better assortment. |
 | Consume for a useful obligation | Supports operations while freeing physical space. | Removes the item’s live progress if it was stored. |
-| Salvage | Turns an inefficient object into useful physical project material. | Destroys its original Utility and still requires storage/handling for output. |
+| Fund a Project | Gain a persistent logistics or service benefit. | Consumes Electronics and Fuel from the run. |
 | Incinerate | Immediately releases physical capacity with no output. | Permanently sacrifices all remaining direct and conversion value. |
 
 None is automatically correct. A low-density item can be crucial while its category is short and an obvious candidate for consumption or disposal once better goods arrive. The game supplies facts and constraints; it does not mark legitimate goods as junk or instruct the player which sentimental hoard must go.
 
 <a id="s_15_2_Salvager_and_output_pressure"></a>
 
-### 15.2 Salvager and output pressure
+### 15.2 Retired Salvager concept
 
-Retain the concept of instant conversion into standardized, efficiently stackable physical Salvage. Exact yields and the new project economy are OPEN, and “instant” describes the inherited candidate rather than a validated release throughput figure. Stored intermediate material still occupies space while the player saves for a project; it is not a free invisible bank.
+Projects take Electronics and Fuel. The physical Salvager spur and its placeholders remain in the accepted footprint. Future furnishing is undecided.
 
-Output capacity and ownership must be designed so that input is not accepted into an impossible transformation. Rejection or a defined blocked state must preserve exact commitments; no silent deletion, duplicate output or magical return to shelves is acceptable. This is an ownership requirement, not a prescribed new queue architecture.
+Existing item catalogue metadata retains its authoring history.
 
-The relationship of Salvage to the unified category grammar and eight goal totals needs an explicit decision. Do not count unclassified intermediate value as Electronics or another target merely because an upgrade eventually uses it.
+The eight-category collection goal continues to use qualifying player storage.
 
 <a id="s_15_3_Incinerator_and_working_space_r"></a>
 
 ### 15.3 Incinerator and working-space release
 
-CONFIRMED. The Incinerator is available from the beginning of every run. It has no unlock, repair, Fuel cost, cooldown or throughput limit. It remains usable at zero reserve. It accepts any valid portable item the player is carrying, including items with zero Utility and future carried Rations or Salvage when those objects exist. The player picks up and carries the item to the machine under the ordinary carrying limits.
+CONFIRMED. The Incinerator is available from the beginning of every run. It has no unlock, repair, Fuel cost, cooldown or throughput limit. It remains usable at zero reserve. It accepts any valid portable item the player is carrying, including items with zero Utility and any future carried Rations. The player picks up and carries the item to the machine under the ordinary carrying limits.
 
 Aim at the machine and press F to inspect the selected item's name, category, Utility and Bulk. A distinct E press attempts to destroy one selected whole item. The red action label states that destruction is permanent and yields no output. A successful action frees the item's Bulk immediately and leaves the panel open.
 
@@ -1038,29 +1038,37 @@ Single-item disposal is the approved scope. If mass disposal is adopted later, i
 
 <a id="s_15_4_Workshop_purpose_and_project_me"></a>
 
-### 15.4 Workshop purpose and project mechanics
+### 15.4 Technical Room and Project lifecycle
 
-Workshop remains player-initiated investment. Electronics funds one-time purchases, with one purchase per tier if tiers are used. A useful early investment can improve carrying, acquisition or information. Costs and roster remain open, including the role of other materials.
+All thirteen Projects are available from New Run. Each can finish once. The first accepted item commits one Project. Browsing remains free. A fresh E consumes one whole eligible item, credits its remaining lane need and wastes the overflow. Delivery can stop and resume at any time.
 
-The Workshop needs redesign. Its old one-active-project, Salvage/material funding, productive-nights and Meal Coverage framework is historical specification—not automatically a complete continuous project system. Project concurrency, recipes, work timing, installation states and cancellation require explicit decisions. No visible workers or construction simulation are required by the concept.
+Both lanes must be full. Work then starts automatically at reserve 30 or higher. Outages preserve earned work. Project Fuel pays only the Project. Bunker refuelling supplies only the reserve. Confirming cancellation forfeits all materials and work. Completion applies the benefit and clears the commitment.
 
-Within-run progression remains the inherited direction. No cross-run unlocks, permanent meta-currency, duplicate research charges, infinite upgrade ranks or recurring maintenance are approved merely to give Workshop activity. The absence of an endless survival goal may make a finite meaningful project roster sufficient.
+F opens the paused catalogue. Number keys or the previous and next controls select carried items. The catalogue shows costs, benefit, work time, credit and waste. Closing resumes through the existing pause owner. Outside the room, the HUD shows funding, work, power waits and completion.
 
 <a id="s_15_5_Candidate_improvements_and_info"></a>
 
-### 15.5 Candidate improvements and information baseline
+### 15.5 Project catalogue and Supply Ledger
 
-| **Family** | **Retained possibility** | **Boundary** |
+| **Project** | **Fuel / Electronics · work** | **Provisional effect** |
 | --- | --- | --- |
-| Player carrying | More carried Bulk and clearer handling of a bundle. | No physical vehicle or movement-speed change assumed. |
-| Expedition capability | Capacity, requirements, time or other acquisition advantages. | Exact ownership and effects open; no slot-based carryover by default. |
-| Electronics / information | Extra monitors, distributed repeaters and richer comparisons. | Must extend useful baseline awareness; never gate or disable live collection-goal information. |
-| Sorting or conversion convenience | Possible staging/output improvements or Ration throughput. | Needs evidence that it supports handling rather than adding chores. |
-| Storage capacity | Now disfavored; likely all installations available initially. | No nightly capacity-unlock progression imported from the old GDD. |
+| Carry Harness | 90 / 90 · 15 min | Normal carry 22 → 24 Bulk. At maximum overdue Kitchen debt, pickup capacity is 15. |
+| Expanded Staging | 90 / 90 · 15 min | Two → three deposited batches. The active lift batch remains additional. Oldest waiting cargo enters first. |
+| Fieldcraft | 60 / 60 · 10 min | Light and Severe injury chances become 18% and 9%. Full Protection gives 9% and 4.5%. |
+| Fuel Tank Refitting | 30 / 30 · 5 min | Reserve capacity 60 → 80. Grants headroom only. |
+| Local Knowledge | 60 / 60 · 10 min | Destination affinity bonus 20% → 30%. Weights 13:9 cover ordinary and bonus draws after ordinary fit filtering. |
+| Minor Injury Care | 30 / 30 · 5 min | New Light admissions recover naturally in 96 seconds. |
+| Packmules | 60 / 60 · 10 min | Round the team’s raw capacity × 1.05 once to 24, 48, 72 or 97 Bulk. Subtract all outgoing provisions. |
+| Quick Feet | 90 / 90 · 15 min | Ground movement × 1.10 before permitted sprint. Ladder speed and acceleration keep their authored values. |
+| Resourceful Chef | 60 / 60 · 10 min | New combined Kitchen demand × 0.90. Round once and split proportionally with the ordinary remainder rule before cap clipping. |
+| Route Planning | 60 / 60 · 10 min | Base travel × 0.90, then Hydration. Full Hydration gives 141.75–202.5 seconds. |
+| Supply Ledger | 30 / 30 · 5 min | Reveal Utility Received, Spent and Discarded since New Run, including spending by destination. |
+| Trauma Care | 30 / 30 · 5 min | New Severe admissions recover naturally in 240 seconds. |
+| Word of Mouth | 90 / 90 · 15 min | Add 0.02 recruitment probability per original, from 2% at zero Morale to 7% at full Morale. |
 
-Optional displays may help the player inspect request state from another working area, see returning crews or compare incoming/consumed category totals. Those are candidates, not a required statistics suite. Existing lift queue data is not removed and resold. Exact project roster, costs, device sockets, tutorial and accessibility treatment remain open.
+Received counts all Utility in each batch on first successful fully OPEN presentation, including bonus cargo. Hidden cargo, starting stock and repeat presentations contribute zero. Spent records full raw Utility at acceptance by bunker Fuel, Kitchen, Medical, Expedition and Projects. Incineration alone is Discarded. Overflow and unused treatment are already part of Spent.
 
-The old clock-repair tutorial and additional day clocks need reinterpretation without daily anchors. Do not create a paid requirement to see active run time or collection progress. Future installation purchases and reserve consumption are separate upgrade decisions.
+The Ledger keeps whole-run history before purchase. Live stored Utility, lift status and collection progress remain baseline. Dispatch fixes Expedition outcomes. Admission fixes Medical deadlines. Kitchen issuance fixes new demand. Completed Projects apply to future commitments.
 
 <a id="s_15_6_Training_Readiness_retain_prove"></a>
 
@@ -1076,11 +1084,11 @@ Potential expedition improvements are still useful design material. Their costs,
 
 ### 15.7 Machinery and authored changes
 
-Salvager and Incinerator remain distinct front-operated landmarks. Salvager branches west from Workshop, then turns south into its machine pocket. Incinerator branches directly south from Main Storage. Their separation preserves deliberate travel between conversion and disposal. VDD v0.12 records the accepted distances and service geometry. [VDD12]
+The Technical Room reuses the existing service frontage south of Sorting. The west turn leads to the retained Salvager pocket. Incinerator branches directly south from Main Storage. VDD v0.12 records the accepted geometry.
 
-Any future repair or project installation must apply an explicit persistent change to designated authored content. Removing the night transition leaves presentation timing unresolved; do not silently introduce whole-room pop-in, arbitrary furniture placement or automatic rearrangement of player stock.
+The prices and times in §15.5 are provisional. Work uses the shared powered active clock. Within a shared boundary, earned completion settles before a new departure, handover or Kitchen request.
 
-Basis: [PIV §§3,7,9–11]; retained [G15 §§15.1–15.10]; [G15 §15.11] explicitly historical/redesign after [ADD]; [VDD §§17,21,23].
+Basis: [PIV §§3,7,9–11]; retained [G15 §§15.1–15.10]; [G15 §15.11] explicitly historical/redesign after [ADD]; [VDD §§17,21,23].[\[TR19\] Approved Technical Room decisions](../design_history/2026-11-19-technical-room-projects-decisions.md)
 
 <a id="s_16_Feedback_interface_and_audio"></a>
 
@@ -1101,7 +1109,7 @@ Distinguish notification from overview. While working away from a department, th
 | Request panel | Actual active lane targets, supplied amounts, selected-item applied/wasted contribution and meaningful current consequences. |
 | Current expedition preparation | 1–4 selected members; Ready availability; all five lanes; raw/outgoing/return Bulk; item eligibility; two affinities; explicit Dispatch. |
 | Expedition / receiving overview | Away and waiting activity, occupied workforce, relevant cargo status and clear separation of waiting versus deposited loads. |
-| Medical / Workshop status | Only actual defined recovery/project information. Do not display speculative benefits or guaranteed times before rules are chosen. |
+| Medical / Technical Room status | Current recovery and Project funding, work, power wait and completion. |
 | Active-time display | Real-world elapsed active run time, with pause policy understood; no simulated-day clock required. |
 
 <a id="s_16_2_Single_team_preparation_panel"></a>
@@ -1140,7 +1148,7 @@ The freight CRT’s deposited count and localized W1 remain accepted presentatio
 
 ### 16.6 Audio priorities
 
-Freight travel, latch, shutter and machinery cues create anticipation without a moving physical lift. PA/radio remarks and restrained distant Kitchen/Workshop activity imply the wider community. Normal occupied areas should not be dominated by combat gunfire or threat cues. Contextual speech needs repetition control and subtitles; functional warnings should be distinguishable from flavor.
+Freight travel, latch, shutter and machinery cues create anticipation without a moving physical lift. PA/radio remarks and restrained distant Kitchen/Technical Room activity imply the wider community. Normal occupied areas should not be dominated by combat gunfire or threat cues. Contextual speech needs repetition control and subtitles; functional warnings should be distinguishable from flavor.
 
 The four human-authored freight cues and full-turnaround relationship remain the accepted baseline. Their old durations are not new balance prescriptions for the continuous loop, and this document does not remix or replace them. Audio and lighting are contextual owners, not alternate clocks or authorities over item state.
 
@@ -1162,7 +1170,7 @@ Choose effects on gameplay merits, then give them a suitable broad explanation. 
 
 ### 17.2 Tone and category fiction
 
-Keep dry workplace humor, competent staff and practical familiarity. The Administrator is not a newcomer’s mission-giver, and the chef and Workshop staff need not be made incompetent to supply jokes. The apocalypse is contextual, while the Quartermaster’s workplace remains dependable.
+Keep dry workplace humor, competent staff and practical familiarity. The Administrator is not a newcomer’s mission-giver, and the chef and Technical Room staff need not be made incompetent to supply jokes. The apocalypse is contextual, while the Quartermaster’s workplace remains dependable.
 
 Destination names support their two affinities without implying that every off-affinity object is impossible there. Crews travel through other places and collect incidental useful goods. There is no need to produce a bespoke site backstory, map or danger profile for all 28 pairs.
 
@@ -1259,7 +1267,7 @@ Ordinary schema-4 continuation is accepted at M4, but is not continuous crash-du
 
 Outcome commitment should occur at a natural backend point after legitimate player choices are fixed, before presentation where possible. Preserve committed results through continuation. Incidental uncommitted rerolls within the tolerated loss interval are not a reason to build a general anti-cheat framework; reliable selection among already preserved outcomes remains disallowed by the inherited policy.
 
-Medical establishes schema 12 in the existing collection slot. It saves ordered treatment receipts and validates the effective deadlines and Ready population from handovers and treatment. Continue opens with service panels closed. Confirmed New Run keeps incompatible snapshots. The earlier compact-layout Continue in Ops remains recorded in [LAY15]. Release durability remains open.
+Schema 13 preserves Project attempts, receipts, powered work, activations and whole-run Ledger totals. Continue reconstructs Expedition commitments, Medical deadlines, Kitchen issuance and Fuel headroom under their effective rules. Confirmed New Run retains incompatible snapshots.
 
 <a id="s_18_6_Environment_and_authored_produc"></a>
 
@@ -1389,7 +1397,7 @@ These are historical M4 test values. Frozen inputs are preserved at docs/design_
 
 ### 20.3 Playable entry and human authoring
 
-Normal F5 launch uses res://gameplay/run/run_shell.tscn with schema-12 continuation. The current authored wing has four galleries and the accepted service branches described in §4.3. Continuous Kitchen, Fuel Reserve and Emergency Freight and Expedition outcomes retain their published acceptances. F6 opens the authored palette in res://gameplay/logistics_wing/wing_gameplay.tscn. Legacy main.tscn and review scenes retain their roles.
+Normal F5 launch uses res://gameplay/run/run_shell.tscn with schema-13 continuation and Technical Room Projects. The current authored wing has four galleries and the accepted service branches described in §4.3. Continuous Kitchen, Fuel Reserve and Emergency Freight and Expedition outcomes retain their published acceptances. F6 opens the authored palette in res://gameplay/logistics_wing/wing_gameplay.tscn. Legacy main.tscn and review scenes retain their roles.
 
 Current saved human content governs installations, poses, lighting, wear and references. The asset-equipped authoring project is D:/Godot Projects/Sorting-apoc-PROTOTYPE. Inspect its actual dependencies before later authoring. VDD v0.12, the technical result and the dated close-out record document the accepted scene. [VDD12, LAY15]
 
@@ -1401,7 +1409,7 @@ The previously planned M5 meant combined authored scenarios using Medical, Kitch
 
 The expedition-to-storage loop is HUMAN-ACCEPTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE. Appendix A of docs/superpowers/plans/2026-11-07-continuous-run-collection-goal-foundation.md records the confirmed lifecycle decisions and their precise supersessions of the earlier open statements. The accepted slice uses the provisional settings in the expedition brief.
 
-The compact working layout is established. Further scopes include Workshop and Salvager mechanics, final storage capacity and starting stock, production materials and lighting, optional progression and information, and representative economy evaluation. Each follows separately agreed work.
+The accepted layout is established. Final capacity, starting stock, furnishing, integrated economy and save performance remain separate work.
 
 <a id="s_20_5_Optional_and_historical_feature"></a>
 
@@ -1410,7 +1418,7 @@ The compact working layout is established. Further scopes include Workshop and S
 | **Concept** | **Current disposition** |
 | --- | --- |
 | Dynamic labels / specialist storage | Intended or open retained features; exact mechanics/roster remain to design. |
-| Rations / physical Salvage / optional projects | Retained concepts requiring continuous timing, output and balance definitions. |
+| Rations and Projects | Rations remain open. The approved Technical Room uses Electronics and Fuel. Salvage production is retired. |
 | Training / persistent slots | Tentative historical proposal; redesign required before inclusion. |
 | Ambient dog / contextual PA | Optional/deferred candidates with bounded non-mechanical/flavor scope. |
 | Condition / quantity / contamination / spoilage | Not newly authorized. Reassess separately; nightly contamination rules do not survive automatically. |
@@ -1455,11 +1463,11 @@ These are design-validation aims for representative later tests. The compact-lay
 | O-05 · Acquisition model | The first iteration uses the active catalogue, 23 ordinary Bulk per original and five provisional provision effects. See §§9.7 and 10. |
 | O-06 · Requests and Ops | Kitchen standing rules are in §12. The reserve, power tiers and freight start wait are in §14. The working Fuel cabinet remains in Receiving. Release tuning, future upgrades and any Fuel/Energy relocation remain open. |
 | O-07 · Medical | Reactive whole-item treatment, shortest-first allocation, spillover and final waste are decided in §13. The starting 10 seconds per Utility remains provisional for balance testing. |
-| O-08 · Population and upgrades | The iteration retains eight starting Ready and adds Morale recruitment. Release population pacing, progression, Workshop and Training remain open. |
-| O-09 · Conversion and release | Rations and Salvage category and target rules, yields, capacity and output blocking remain open, along with Salvager access and restrictions. Incinerator rules are confirmed in §15.3. |
+| O-08 · Population and upgrades | Eight starting Ready and Morale recruitment remain provisional. The finite Project catalogue is defined in §15. Release population pacing and Training remain open. |
+| O-09 · Conversion and release | Rations and their output rules remain open. The physical Salvager spur remains undecided. Incinerator rules are confirmed in §15.3. |
 | O-10 · Space and handling | The four-gallery footprint, shortened branches and current station positions are accepted. Final storage capacity, starting stock and furnishing ergonomics remain open. Use the measured layout baseline for later economy and pacing evaluation. [VDD12, LAY15] |
 | O-11 · Interface and time edges | Kitchen, preparation, Incinerator and Fuel are live. Escape closes service layers before pause. Journal scope, final interface and platform timing edges remain open. |
-| O-12 · Delivery/continuation | Medical continuation uses schema 12. Confirmed New Run retains incompatible snapshots. Release durability and old-layout migration remain separate. [LAY15, MED18] |
+| O-12 · Delivery/continuation | Schema 13 preserves Projects, Ledger and Medical history. Confirmed New Run retains older saves. Release durability remains open. |
 
 The register deliberately leaves unanswered mechanics open. The project already has enough direction to produce this successor; these are boundaries for later design/implementation, not reasons to recreate the old behavior or repeatedly ask the developer to approve the pivot.
 
@@ -1483,7 +1491,7 @@ The collection pivot supersedes midnight handling, mortality, next-day Medical, 
 
 ### 21.5 Document adoption and stopping point
 
-The developer approved v0.16, continuous Kitchen and Fuel, the 13 November Expedition design and the 18 November reactive Medical treatment rule. The developer also accepted its implementation. [MED18] The treatment conversion, natural recovery durations, carry, provision and Kitchen values remain provisional. Later progression remains open.
+The developer accepted the provisional Kitchen settings after extended play and confirmed that the compact footprint reduced repetitive travel. The economic-cycle checkpoint includes the approved Technical Room design and its verified implementation. Catalogue completion and integrated balance remain open.
 
 On 14 November 2026 the developer promoted the schema-11 Expedition iteration after more than two hours of play. Publication and the bounded acceptance are recorded in the 14 November handoff. The 15 November compact-layout milestone adds the accepted working footprint and routes. The dated close-out record carries its source and remote verification. [LAY15]
 

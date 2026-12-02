@@ -1,6 +1,6 @@
 # Sorting Apocalypse Systems MVP Foundation Design and Progress v0.5
 
-> Generated text and tables from the same-stem DOCX master. 18 November 2026 Medical acceptance update. Edit the DOCX first. Pagination, running headers/footers and visual styling are omitted.
+> Generated text and tables from the same-stem DOCX master. 2 December 2026 progress update. Edit the DOCX first. Pagination, running headers/footers and visual styling are omitted.
 
 SORTING APOCALYPSE
 
@@ -37,7 +37,7 @@ The Expedition-to-Storage Loop is HUMAN-ACCEPTED / PUBLISHED / CLOSED IN ITS BOU
 
 ### How to use this master
 
-Read §§1–3 for authority and the target, §§4–12 for retained contracts and §§13–17 for accepted progress and evidence. Sections 15.7–15.8 record acceptance of the layout and reactive Medical treatment. Sections 18 and 20 preserve dated M2/M3 designs, §19 retains continuity principles and §21 keeps M4 evidence and its forward implications.
+Read §§1–3 for authority and the target, §§4–12 for retained contracts and §§13–17 for accepted progress and evidence. Sections 15.7–15.9 record layout and Medical acceptance and Technical Room implementation and the economic-cycle checkpoint. Sections 18 and 20 preserve dated M2/M3 designs, §19 retains continuity principles and §21 keeps M4 evidence and its forward implications.
 
 | Section | Contents | Ref |
 | --- | --- | --- |
@@ -112,7 +112,7 @@ Later disposition: M1–M4 were published and closed at c9f9417a97cf65ef416c5818
 
 The repair record preserves the initial 16 selected suites and six abort canaries, the independent REVISE for two manual-address cases, and the seven-suite/unchanged-probe follow-up with one focused review. The developer subsequently reported correct behavior in all manually tested scenarios and promoted the repairs. These are attributed prior results, not new executions or an exhaustive runtime guarantee. [CR15]
 
-M1 established the historical Medical request and continuation. M2 added the daily clock, scheduling and midnight. M3 added Kitchen and Meal Coverage. M4 added fixture loadouts and schema 4. The accepted schema-12 Medical build uses real Expedition outcomes and the accepted compact layout. Release durability remains open. [LAY15]
+M1 established the historical Medical request and continuation. M2 added the daily clock, scheduling and midnight. M3 added Kitchen and Meal Coverage. M4 added fixture loadouts and schema 4. The Medical checkpoint (schema 12) uses real Expedition outcomes and the accepted compact layout. Release durability remains open. [LAY15]
 
 Basis: [PF §§24–30, 34]; [CR15]; [R15].
 
@@ -127,7 +127,7 @@ FOUNDATION PURPOSE (M1–M4): operate the same storeroom across repeated days an
 | Consumer | Utility lanes | Competition introduced |
 | --- | --- | --- |
 | Medical | Medical | Light and Severe patients recover from handover. Each accepted Medical item reduces current deadlines at 10 seconds per Utility, provisionally. Collection and affinity uses remain available. [MED18] |
-| Kitchen | Food, Hydration | The local candidate uses cumulative Food and Hydration demand capped at 105 Utility. The maximum carry loss is 35% of 22 Bulk. Partial credit restores capacity proportionally and clearing both lanes restores sprint. |
+| Kitchen | Food, Hydration | Kitchen draws 45–60 combined Food and Hydration Utility every 240–360 active seconds, including the first request. The 105-Utility cap bounds overdue carrying loss at 35%. Partial credit restores capacity proportionally. Clearing both lanes restores sprint. |
 | Expedition Loadout | Food, Hydration, Protection, Weapons, Morale | The 13 November Expedition design uses Food, Hydration, Protection, Weapons and Morale. Food adds bonus cargo outside 23 ordinary Bulk per original. The other lanes affect journey time, injury risk, Utility/Bulk preference and recruitment respectively. |
 
 ### 3.1 What this slice can establish
@@ -225,7 +225,7 @@ Basis: [GDD §§3.1, 4.8, 6.3, 7.1–7.2, 8.2–8.4]; [D01–D03]; [ER-RESULT §
 
 ### 6.1.1 Deliberately excluded resilience work
 
-Medical establishes schema 12 at user://saves/collection/. Ordered treatment receipts preserve spent items and allow Continue to reconstruct Medical deadlines and Ready availability from handover. Confirmed New Run keeps incompatible snapshots. Release durability remains CF-13. [G16 §§5.5, 12–14, 15.3, 18.5, MED18]
+Schema 13 uses user://saves/collection/. Project attempts and Fuel replay establish powered work and historical modifiers. Ordered Medical receipts reconstruct treatment. The Ledger reconciles presented manifests and actual consumer receipts. Confirmed New Run retains incompatible snapshots, including schema 13 with the prior Kitchen signature. Release durability remains CF-13. [TR19]
 
 At the accepted M1/initial M2 delivery level, unsaved actions may be lost after unexpected termination. Ordinary continuation must still preserve exact ownership, credit and gameplay time. Do not use this intentionally limited implementation to assess the full-game randomness principle. Exact audiovisual-frame recovery remains unnecessary. [D03, D05, D21]
 
@@ -469,7 +469,7 @@ M1’s test data add Medical-context Utility to antibiotics (5), bandages (3) an
 
 Kitchen (M3) uses the existing KitchenInterface proxy and the same request, one-item E transaction, cap-and-waste, identity and persistence owners as Medical. It presents Food and Hydration lanes together, but submits each selected item to at most one eligible lane. The developer approved fixed meal times, provisional targets and four larger daily deliveries in M3 v0.2; §20 records the initial values. Patient-derived demand and effects remain later. [M3 §§2–8]
 
-IMPLEMENTED: separate Food/Hydration lanes and the informative daily average of six capped meal coverages remain accepted. TARGET: persistent requests with bounded pressure; cadence, partial effects and Medical/Workshop links remain open. Rations are a retained candidate, not approval of a daily cap or overnight output. [GDD §§12.2–12.3; G16 §§8,12]
+M3 recorded six daily meal coverages. The continuous Kitchen supersedes that schedule with cumulative Food and Hydration demand, proportional carrying relief and a sprint restriction. GDD §12.2 owns the provisional cadence. Rations remain open. [G16 §§8,12]
 
 ### 11.3 Real destinations, not floating test sinks
 
@@ -657,7 +657,7 @@ Basis: [D10]; [PF §1]; [CR15; R15]; [ER14 §§8, 10–12].
 
 The developer confirmed an issue-free Slice 9 walkthrough and accepted the major rebuild after all nine slices. The working scene has four galleries, shorter Medical and Kitchen approaches, a direct south Incinerator and a straight 3 m east link to Bunker Ops. The existing Receiving Fuel cabinet, qualifying storage, run identity and live service rules are preserved.
 
-The verified candidate retained four installations, 16 surfaces, 3,463 cells, one independent ladder, four Sorting tables and 44 seed hosts and registrations. Recorded results include 13 navigation routes, seven focused controller checks, startup and capture contracts, initialized census and native schema-11 Continue. The geometry suite exited 1 for the two inherited launch-UID and 46-host assertions. The close-out verified the same accepted source files and reused those results. [LAY15]
+The 15 November layout candidate retained four installations, 16 surfaces, 3,463 cells, one independent ladder, four Sorting tables and 44 seed hosts and registrations. Recorded results include 13 navigation routes, seven focused controller checks, startup and capture contracts, initialized census and native schema-11 Continue. The geometry suite exited 1 for the two inherited launch-UID and 46-host assertions. The close-out verified the same accepted source files and reused those results. [LAY15]
 
 VDD v0.12 owns the footprint and rationale. The publication record carries remote verification. Final materials, lighting, furnishings, stock and balance, and remaining service mechanics retain separate scope.
 
@@ -668,6 +668,16 @@ VDD v0.12 owns the footprint and rationale. The publication record carries remot
 The developer accepted reactive treatment on 18 November 2026. F opens Medical, the wheel or number keys choose a carried item and a fresh E treats current patients. The provisional rate is 10 seconds per Medical Utility. Treatment applies shortest-first, spills over and discards excess. Natural recovery runs in parallel.
 
 Schema 12 reconstructs effective recovery and Ready from ordered physical receipts. The focused checks cover fractional allocation, exact item ownership, native reach and input, and Continue after treatment. [\[MED18\] Commands, results and walkthrough](testing/2026-11-18-reactive-medical-treatment-result.md)
+
+### 15.9 Technical Room Projects and Supply Ledger
+
+The economic-cycle checkpoint includes all 13 Projects and Supply Ledger. One Project accepts whole Fuel and Electronics items across partial deliveries. Overflow and cancellation preserve irreversible receipts. Both lanes start automatic work at reserve 30. The catalogue pauses the shared clock. The HUD reports work and power waits.
+
+Thirteen finite benefits use the provisional catalogue in GDD §15.5. Costs are 30, 60 or 90 Utility in each lane for 300, 600 or 900 powered seconds. Fuel and carry bounds rise to 80 and 24, staging to three deposited slots and ground speed to 1.10×. Departure pins travel, capacity, affinity, injury and recruitment. Admission pins 96/240-second recovery. New Kitchen proposals use one combined 10% reduction before the cap.
+
+Ledger history starts at New Run. First successful fully OPEN presentation credits the entire manifest once. The five spending destinations record full item Utility. Medical treatment seconds never enter Utility totals. Incineration records actual instance Utility. Existing goal accounting remains independent.
+
+Schema 13 validates receipts, powered work, capacity, deterministic outcomes and presentation history. [Kitchen configuration revision 3 requires a New Run for previous settings. Extended developer play confirmed smoother stock accumulation and shorter travel. The current wing has 11 qualifying storage units, 44 surfaces and 8,643 cells across Galleries A–D. Eight temporary four-level racks each have an independent ladder. The scene also has four Sorting tables and 44 registered seed hosts. \[TR19\] Result, evidence and walkthrough](testing/2026-11-19-technical-room-projects-result.md)
 
 16.1  DEPENDENCIES REACHED BY THIS FOUNDATION
 
@@ -717,10 +727,10 @@ Basis: [PF §§3–4, 7, 12–14, 24–26, 33–34]; [ER-RESULT §§2–5].
 
 | ID / source | Work retained or explicitly superseded | Relationship to this foundation |
 | --- | --- | --- |
-| CF-13<br>GDD §§5.6, 18.5; PF §§16.5, 34.7 | Full-game continuous game-state preservation, one advancing continuation per run, journal/rotating recovery and an ideal 2–3-real-second loss target. [D21] | Schema 12 keeps incompatible saves through confirmed New Run. The earlier Ops Continue remains accepted. The prototype cadence and first-victory recording continue. Release durability remains open. [LAY15, MED18] |
+| CF-13<br>GDD §§5.6, 18.5; PF §§16.5, 34.7 | Full-game continuous game-state preservation, one advancing continuation per run, journal/rotating recovery and an ideal 2–3-real-second loss target. [D21] | Schema 13 retains incompatible snapshots and restores Project history in the existing slot. Release durability remains open. [TR19] |
 | CF-14<br>GDD §§9–10; PF §34.7 | Actual asynchronous expeditions, one player-assembled 1–4-person crew at a time, affinities, return outcomes and workforce availability. [G16 §§9–11] | The 14 November local promotion covers real acquisition, all five provision effects, injuries and recruitment. The installed settings remain provisional. |
 | CF-15<br>GDD §§12–13; PF §34.7 | Light and Severe patients recover independently after 120 and 300 active seconds. Whole Medical goods reduce current deadlines shortest-first at a provisional 10 seconds per Utility. [G16 §13] | The developer accepted reactive treatment and continuation on 18 November. Daily triage, Meal Coverage rolls and fatal complications remain historical. [MED18] |
-| CF-16<br>GDD §§12, 14–15, 20; PF §§19.4, 20.4 | Bounded Kitchen/Ops pressure; optional physical Rations; salvage/incineration and Workshop redesign. [G16 §§8,12,14–15] | Incinerator disposal is accepted. Continuous Kitchen is human-promoted, published on main and closed in its bounded scope. The bounded Fuel reserve slice is human-promoted, published on main and closed. Its Salvager and Workshop effects are power permissions for future systems. Rations and one-time purchases remain future work. |
+| CF-16<br>GDD §§12, 14–15, 20; PF §§19.4, 20.4 | Bounded Kitchen and Fuel pressure, optional Rations, deliberate disposal and permanent Technical Room Projects. [G16 §§8,12,14–15] | Incinerator, Kitchen and Fuel retain their accepted scopes. Technical Room Projects and Supply Ledger are implemented and covered by lifecycle, native interaction and continuation checks. Rations remain open. [TR19] |
 | CF-17<br>PF §§19.4–19.5, 20.4; GDD §§7.5–7.6 | Labels, specialist storage, conditional furniture movement, starting stock and production capacity remain open. All storage initially available is favored. [G16 §§7,15] | Preserve supported surface names and authored installs. No chosen shelf roster, automatic unlocking or scene changes; qualifying storage must be defined explicitly. |
 | CF-18<br>PF §§12.3, 14.5, 24–26 | Manual under-base insertion, multi-column packing, crouch and expanded display-rotation UX. | Remain separate deferred/open work. Ordinary shelves still reject automatic mixed stacking. Two-state packing stays intact. |
 | CF-19<br>GDD §§19–21; PF §§20.4, 34 | Substantial live collection, equal targets with uneven sinks, completion time, workload/travel and final cargo/fixture bounds. [G16 §§19–21] | M4 values remain frozen test inputs. The 14 November playtest prioritized reducing repeated transit. The nine-slice layout is accepted. Final economy, pacing, capacity and starting stock remain open. The 2,000 Utility and roughly 80% occupancy values remain illustrative. [LAY15] |
@@ -759,10 +769,10 @@ M1–M4 remain published and closed at c9f9417. On 10 November 2026 the develope
 
 | Decision | Implemented baseline / distinct target boundary |
 | --- | --- |
-| Save foundation | Schema 12 uses the existing save service and retains incompatible snapshots on confirmed New Run. [CF-13, MED18] |
+| Save foundation | Schema 13 uses the existing save service. Confirmed New Run retains incompatible snapshots. [CF-13, TR19] |
 | Player / storage recovery | M1 accepted: exact pose, ladder height, held selection and committed storage. No base fallback required. |
 | Restore / lifecycle | Continue restores exact physical identities and placement, Incinerator warning and receipts, Kitchen schedule, grace and receipts, committed cargo, active time and first victory. |
-| Menu / controls | Kitchen, Dispatch and the Incinerator stay live. The run pauses in ESC menu, launch, offline, zoning and loading contexts. Ordinary focus loss stays active. Short silent Windows suspension remains a timing limit. |
+| Menu / controls | Kitchen, Dispatch, Fuel, Medical and Incinerator stay live. Technical Room, zoning and the ESC menu pause. Each closes through its own layer. |
 | Medical recovery | The accepted build supports reactive treatment alongside parallel recovery. See GDD §13 and the walkthrough evidence. [MED18] |
 | Cap / Utility policy | Retain selected-item cap-and-waste and full loadout Bulk. Target unified category differs from existing contextual fields; no data migration here. [G16 §§6,8] |
 | Clock / ordering | One active clock drives expedition returns, lift boundaries and Kitchen. Kitchen settles expiry before a scheduled addition and player input. Calendar ordering is M4 evidence. |
@@ -773,7 +783,7 @@ M1–M4 remain published and closed at c9f9417. On 10 November 2026 the develope
 | M3 Kitchen / meals | M4: meals 10/14/18, 3h windows, 48/40, 60/48, 60/48. No outcome effects. The separate continuous Kitchen scope follows GDD §12. |
 | M3 cargo / Utility | M3 fixture is dated history. M4: 167 locked rows; 85-item start; four 16-item deliveries/day for three days. No final-economy claim. |
 
-Schema 12 includes Medical treatment and its receipts alongside Expedition outcomes, Continuous Kitchen, Fuel and disposal. See §15.7 for the accepted layout and §15.8 for treatment evidence.
+Schema 13 adds Projects and Supply Ledger to the accepted Medical, Expedition, Kitchen, Fuel and disposal contracts. See §§15.7–15.9.
 
 Historical M4 test values remain player 20, per-member 28 and lanes 12/12/6/12/12. The expedition fixture retains 20 player Bulk, uses 8 Bulk per crew member and targets 6 Utility per category. These are test settings. [G16 §§9–10, 20]
 
@@ -1102,7 +1112,7 @@ Human visual represented quantity/handling judgment and category usefulness repl
 
 P01 remains historical/proposed and does not instruct regeneration of the accepted 167 values. The catalogue intentionally contains a broad useful middle plus weak/exceptional options, rather than forcing every lane or efficiency ratio into one bell curve. Strong combinations are desirable when availability and opportunity cost prevent dependable on-demand repetition. No retuning is performed by this reconciliation. [CAL-U3; A-DISC]
 
-HISTORICAL PROVENANCE: GDD v0.15 §§15.10–15.11 retain Electronics/Ops tradeoffs and the Training-slot/one-day proposal, including 4/4/2 identity, opportunity cost and unresolved safeguards. GDD v0.16 §§15.4–15.6 and 16 govern current Workshop, information and Training reassessment. No permanent-slot or overnight implementation follows. Scripted M4 supplies prove no cost of forgoing a real expedition. [WS-U1–U3; TR-U1–U2; FUT-U1; A-DISC]
+HISTORICAL PROVENANCE: GDD v0.15 §§15.10–15.11 retain Electronics/Ops tradeoffs and the Training-slot/one-day proposal, including 4/4/2 identity, opportunity cost and unresolved safeguards. GDD v0.16 §§15.4–15.6 and 16 govern current Technical Room, information and Training reassessment. No permanent-slot or overnight implementation follows. Scripted M4 supplies prove no cost of forgoing a real expedition. [WS-U1–U3; TR-U1–U2; FUT-U1; A-DISC]
 
 PARKED DESIGN: GDD v0.15 §19.6 and the approved ADR archive preserve the non-flat accumulation/drawdown/recovery work, opening boons, warnings and unresolved choices. They remain available for deliberate future reuse, not the collection economy, M5 scope or a release survival-mode commitment. [PACE-U1–U3; ADR; G16 §19.8]
 
@@ -1294,6 +1304,8 @@ This update edits documents only. It does not inspect the asset-equipped checkou
 ### B.4 Current spatial sources — 15 November 2026
 
 VDD12 — [Visual Design Direction v0.12 — current spatial master](Sorting_Apocalypse_Visual_Design_Direction_v0.12.docx)
+
+TR19 — [Technical Room implementation and walkthrough](testing/2026-11-19-technical-room-projects-result.md)
 
 MED18 — [Reactive Medical treatment result](testing/2026-11-18-reactive-medical-treatment-result.md)
 

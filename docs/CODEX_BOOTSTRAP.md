@@ -1,12 +1,14 @@
 # Sorting Apocalypse — Codex bootstrap
 
+**2 December 2026. Economic-cycle publication.** The developer accepted the provisional Kitchen settings and confirmed shorter travel in the compact wing. The published gameplay includes 13 Technical Room Projects and Supply Ledger. F pauses the Project catalogue. The Kitchen panel stays live. Schema 13 uses Kitchen configuration revision 3. Older settings require a confirmed New Run, which retains the incompatible file. [Economic-cycle checkpoint and playtest](testing/2026-12-02-economic-cycle-checkpoint.md)
+
 **15 November 2026. Compact bunker layout — HUMAN-ACCEPTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE.** GDD v0.16 is approved. [Acceptance and main verification](design_history/2026-11-15-compact-bunker-layout-acceptance-and-publication.md) · [Roof-off north-up overview](design_history/media/2026-11-15-compact-bunker-layout-north-up.png)
 
 The current intended game is collection, hoarding and spatial organization. The [Expedition-to-Storage Loop](superpowers/plans/2026-11-07-expedition-to-storage-loop.md) is **HUMAN-ACCEPTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE**. See its [technical result and developer acceptance](testing/2026-11-08-expedition-to-storage-loop-result.md) and the [accepted foundation checkpoint](testing/2026-11-07-continuous-run-collection-goal-closure.md).
 
 The [13 November Expedition decisions](design_history/2026-11-13-expedition-outcomes-and-provisioning-decisions.md) supersede the fixture acquisition and healthy-only outcomes. The developer promoted and published the schema-11 iteration on 14 November. Read-only GitHub verification found `main` at `d242de49441b410c4abb88ab4f7b61971b6424d1`. [Publication and layout handoff](design_history/2026-11-14-publication-and-layout-handoff.md) qualifies older dated local/pending notices; no acceptance or publication task remains for this iteration. [Acceptance and technical evidence](testing/2026-11-13-expedition-outcomes-and-provisioning-result.md)
 
-**18 November 2026. Reactive Medical treatment — HUMAN-PROMOTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE.** The current continuation uses schema 12. [Reactive Medical treatment result](testing/2026-11-18-reactive-medical-treatment-result.md)
+**18 November 2026. Reactive Medical treatment — HUMAN-PROMOTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE.** Medical established schema 12. [Reactive Medical treatment result](testing/2026-11-18-reactive-medical-treatment-result.md)
 
 ## Read first
 
@@ -60,7 +62,7 @@ Do not invent automatic refunds, lost loadouts, saved parallel prepared-team sto
 ```text
 Current layout authoring checkout: D:/Godot Projects/Sorting-apoc-PROTOTYPE
 Current branch: main
-Run schema: 12
+Run schema: 13
 Repository: Navandis/Sorting-apoc-PROTOTYPE
 Reported engine: Godot 4.7 / Compatibility (verify installed executable)
 F5 entry: res://gameplay/run/run_shell.tscn
@@ -70,7 +72,7 @@ Legacy fixture: res://main.tscn
 Neutral review: res://greybox/logistics_wing/wing_review.tscn
 ```
 
-The accepted wing runs from Receiving and Dispatch through shortened Backlog and Sorting into Main Storage. A–D remain, including the shared A/B circulation and C–D link. Medical and Kitchen have separate approaches, Workshop leads west to Salvager, Incinerator branches directly south from Main Storage, and the straight 3 m eastern link reaches Bunker Ops. The working Fuel cabinet is in Receiving. [Nine-slice technical result](testing/2026-11-14-compact-bunker-layout-result.md)
+The accepted wing runs from Receiving and Dispatch through shortened Backlog and Sorting into Main Storage. A–D remain, including the shared A/B circulation and C–D link. Medical and Kitchen have separate approaches, the Technical Room leads west to the retained Salvager spur, Incinerator branches directly south from Main Storage, and the straight 3 m eastern link reaches Bunker Ops. The working Fuel cabinet is in Receiving. [Nine-slice technical result](testing/2026-11-14-compact-bunker-layout-result.md)
 
 Continuous Kitchen is **HUMAN-PROMOTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE** in the F5 loop. Open the service with F and supply the selected whole item with E. Continuous Kitchen introduced schema 8 through `user://saves/collection/`. Confirmed New Run can repoint the slot while retaining incompatible snapshots. The M4 slot remains separate. Standalone F6 keeps the human-authored `DevelopmentSetup/SeedItems` palette. [Developer acceptance and close-out](testing/2026-11-09-continuous-kitchen-service-result.md)
 
@@ -78,7 +80,7 @@ Fuel Reserve and Emergency Freight is **HUMAN-PROMOTED / PUBLISHED / CLOSED IN I
 
 Receiving mixed stacking is **HUMAN-APPROVED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE** with the approved Fedora revision. That milestone introduced schema 10. The published Expedition checkpoint then established schema 11. Confirmed New Run retains incompatible saves without migration. The 157-Bulk meat-and-mice area overrun and the long-object planner failure remain developer-deferred. [Receiving and Fedora result](testing/2026-11-13-receiving-mixed-stacking-result.md)
 
-Schema 12 uses the same slot and validates treatment receipts with the shared item ownership rules. Confirmed New Run retains incompatible snapshots. [Reactive Medical treatment result](testing/2026-11-18-reactive-medical-treatment-result.md)
+Schema 13 uses the same slot and validates treatment receipts with the shared item ownership rules. Confirmed New Run retains incompatible snapshots. [Reactive Medical treatment result](testing/2026-11-18-reactive-medical-treatment-result.md)
 
 The zero-Ready Dispatch repair is **HUMAN-ACCEPTED / PUBLISHED / CLOSED IN ITS BOUNDED SCOPE**. [Dispatch repair result](testing/2026-11-11-dispatch-no-ready-repair-result.md)
 
@@ -90,7 +92,7 @@ Exact ItemInstance ownership and one-item irreversible contribution remain centr
 
 Preserve zoning policy, deterministic support/clearance/pose rules, selected fixed-ladder scope, exact continuation, authored transforms and current catalogue identities. Catalogue: 167 active / 7 retired / 174 source models; twelve Auto Stack Group approvals still pending with saved None. Approved physical scale/pose/Footprint/roles are not permission to rewrite source fields or reincorporate retired items.
 
-Receiving keeps exact committed content, private TAKE-only surfaces, fully-OPEN targeting/transfer guards and complete outbound turnaround before FIFO retirement. Retain upstream admission ownership and oldest-waiting fairness. The CRT shows the existing two deposited queue slots, and the expedition panel reports crews Awaiting Lift separately. No hidden refill, omission or reroll of awkward cargo.
+Receiving keeps exact committed content, private TAKE-only surfaces, fully-OPEN targeting/transfer guards and complete outbound turnaround before FIFO retirement. Retain upstream admission ownership and oldest-waiting fairness. The CRT shows two deposited slots, or three after Expanded Staging, and the expedition panel reports crews Awaiting Lift separately. No hidden refill, omission or reroll of awkward cargo.
 
 Current scene art—not old count tables—governs saved placements and light/wear overrides. Preserve the compact Receiving/Dispatch geometry, protected nonuniform lift roots, P05_C02, reinforced-concrete shaft, accepted audio and mapped movement proxies unless the actual task explicitly changes them. Use CURRENT_STATE §§6–8 and VDD §34.7 for details. Ordinary tuning does not automatically reopen C1/Stage C/EAF.
 
