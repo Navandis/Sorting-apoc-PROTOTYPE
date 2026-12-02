@@ -5,9 +5,9 @@ const CONTEXT := "expedition"
 
 var raw_capacity: int
 
-func _init(members: int = 1) -> void:
+func _init(members: int = 1, projects: Array = []) -> void:
 	super("", CONTEXT, Config.targets_for(members))
-	raw_capacity = members * Config.BULK_PER_MEMBER
+	raw_capacity = Config.raw_capacity(members, projects)
 
 func submitted_bulk() -> int:
 	var total := 0

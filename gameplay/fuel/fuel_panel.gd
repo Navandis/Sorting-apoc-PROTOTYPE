@@ -97,9 +97,7 @@ func _refresh() -> void:
 	var band: int = operations.band()
 	_reserve.text = "%s / %s Fuel Utility   •   %s" % [
 		_amount(operations.reserve()), _amount(operations.capacity), Config.BAND_NAMES[band]]
-	_permissions.text = "Future services   •   Salvager %s   •   Workshop %s" % [
-		"powered" if operations.salvager_available() else "unpowered",
-		"powered" if operations.workshop_available() else "unpowered"]
+	_permissions.text = "Technical Room   •   %s" % ("Powered" if operations.workshop_available() else "Work paused below 30 Fuel")
 	var item := carry.get_selected_item() as ItemInstance
 	_item.text = "No carried item selected." if item == null else "%s   •   %s   •   %d Bulk" % [
 		item.get_display_name(), item.utility_text(), item.get_bulk()]

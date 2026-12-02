@@ -172,7 +172,7 @@
 [ext_resource type="Texture2D" uid="uid://dmerwhc48dlm0" path="res://assets/environment/materials/kitbash_cache/eaf3b_1beac3a311a480af8844ea89/2k/normal.png" id="shaft_6_h0kxl"]
 [ext_resource type="Texture2D" uid="uid://buvwu7wptxnjv" path="res://assets/environment/materials/kitbash_cache/eaf3b_1beac3a311a480af8844ea89/2k/roughness.png" id="shaft_7_8hvsm"]
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y6mxs"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_5uhxw"]
 resource_local_to_scene = true
 resource_name = "Receiving task_strip"
 cull_mode = 2
@@ -193,7 +193,7 @@ ao_enabled = true
 ao_texture = ExtResource("4_e78ty")
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_uww01"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_yjnqw"]
 resource_local_to_scene = true
 resource_name = "Receiving task_strip"
 cull_mode = 2
@@ -214,7 +214,7 @@ ao_enabled = true
 ao_texture = ExtResource("4_e78ty")
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wmf8m"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y27sh"]
 resource_local_to_scene = true
 resource_name = "Receiving warning_body"
 cull_mode = 2
@@ -234,7 +234,7 @@ ao_enabled = true
 ao_texture = ExtResource("8_2jn0f")
 metadata/_gltf_primary_texture_coord = 0
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_jn6lb"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_y6mxs"]
 resource_local_to_scene = true
 resource_name = "Receiving warning_lens"
 transparency = 4
@@ -249,35 +249,35 @@ emission_energy_multiplier = 0.0
 emission_operator = 1
 emission_texture = ExtResource("11_j3wqb")
 
+[sub_resource type="BoxShape3D" id="BoxShape3D_uww01"]
+resource_local_to_scene = true
+size = Vector3(4.04, 3, 0.82)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wmf8m"]
+resource_local_to_scene = true
+size = Vector3(4.04, 3, 0.82)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_jn6lb"]
+resource_local_to_scene = true
+size = Vector3(4.04, 3, 0.82)
+
 [sub_resource type="BoxShape3D" id="BoxShape3D_du0t1"]
 resource_local_to_scene = true
 size = Vector3(4.04, 3, 0.82)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_rack_GalleryA_02"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_e78ty"]
 resource_local_to_scene = true
 size = Vector3(4.04, 3, 0.82)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_rack_GalleryB_01"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_7gnqw"]
 resource_local_to_scene = true
 size = Vector3(4.04, 3, 0.82)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_rack_GalleryB_02"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_kdg1h"]
 resource_local_to_scene = true
 size = Vector3(4.04, 3, 0.82)
 
-[sub_resource type="BoxShape3D" id="BoxShape3D_rack_GalleryC_01"]
-resource_local_to_scene = true
-size = Vector3(4.04, 3, 0.82)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_rack_GalleryC_02"]
-resource_local_to_scene = true
-size = Vector3(4.04, 3, 0.82)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_rack_GalleryD_01"]
-resource_local_to_scene = true
-size = Vector3(4.04, 3, 0.82)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_rack_GalleryD_02"]
+[sub_resource type="BoxShape3D" id="BoxShape3D_pvnnl"]
 resource_local_to_scene = true
 size = Vector3(4.04, 3, 0.82)
 
@@ -438,7 +438,7 @@ size = Vector3(0.405, 1.24, 0.23)
 height = 0.87478334
 radius = 0.28701797
 
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_e78ty"]
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2jn0f"]
 resource_local_to_scene = true
 shading_mode = 0
 albedo_color = Color(0.008, 0.02, 0.014, 1)
@@ -486,6 +486,9 @@ disabled = true
 [node name="ReceivingStructuralShell" parent="Environment" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -29.25, 0, 0)
 
+[node name="ReceivingLighting" parent="Environment" index="2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, 0)
+
 [node name="Fixture" parent="Environment/ReceivingLighting/GeneralFixtures/G1" index="0"]
 transform = Transform3D(1.65, 0, 0, 0, 1.65, 0, 0, 0, 1.65, -34.4, 4.137, -1.2)
 
@@ -502,7 +505,7 @@ transform = Transform3D(1, 0, 0, 0, -0.25881904, 0.9659258, 0, -0.9659258, -0.25
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, -37.4, 3.1, -0.8)
 
 [node name="Mesh" parent="Environment/ReceivingLighting/TaskFixtures/T1/Fixture" index="0" unique_id=1247805463]
-surface_material_override/0 = SubResource("StandardMaterial3D_y6mxs")
+surface_material_override/0 = SubResource("StandardMaterial3D_5uhxw")
 
 [node name="Light" parent="Environment/ReceivingLighting/TaskFixtures/T1" index="1"]
 transform = Transform3D(-0.90630776, 0.3918449, -0.15831563, 0, 0.37460664, 0.92718387, 0.42261833, 0.8403139, -0.3395089, -37.4, 2.9, -0.8)
@@ -511,7 +514,7 @@ transform = Transform3D(-0.90630776, 0.3918449, -0.15831563, 0, 0.37460664, 0.92
 transform = Transform3D(0.65, 0, 0, 0, 0.65, 0, 0, 0, 0.65, -37.4, 3.1, 0.8)
 
 [node name="Mesh" parent="Environment/ReceivingLighting/TaskFixtures/T2/Fixture" index="0" unique_id=1247805463]
-surface_material_override/0 = SubResource("StandardMaterial3D_uww01")
+surface_material_override/0 = SubResource("StandardMaterial3D_yjnqw")
 
 [node name="Light" parent="Environment/ReceivingLighting/TaskFixtures/T2" index="1"]
 transform = Transform3D(0.90630776, 0.39184484, -0.15831561, 0, 0.37460664, 0.92718387, 0.42261827, -0.8403139, 0.3395089, -37.4, 2.9, 0.8)
@@ -520,8 +523,8 @@ transform = Transform3D(0.90630776, 0.39184484, -0.15831561, 0, 0.37460664, 0.92
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -35.83, 2.85, 2.2)
 
 [node name="Mesh" parent="Environment/ReceivingLighting/WarningFixtures/W1/Fixture" index="0" unique_id=1961491557]
-surface_material_override/0 = SubResource("StandardMaterial3D_wmf8m")
-surface_material_override/1 = SubResource("StandardMaterial3D_jn6lb")
+surface_material_override/0 = SubResource("StandardMaterial3D_y27sh")
+surface_material_override/1 = SubResource("StandardMaterial3D_y6mxs")
 
 [node name="WarningLight" parent="Environment/ReceivingLighting/WarningFixtures/W1/Fixture" index="1"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.16, 0, 0)
@@ -530,6 +533,9 @@ omni_attenuation = -0.5
 
 [node name="ApronCeilingBounce" parent="Environment/ReceivingLighting" index="3"]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -32.2, 0.65, 0)
+
+[node name="ReceivingReflections" parent="Environment" index="3"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, 0)
 
 [node name="KeyLight" parent="Environment" index="5"]
 transform = Transform3D(0.8480481, 0.44939703, -0.28081444, 0, 0.52991927, 0.8480481, 0.52991927, -0.7191856, 0.44939703, 0, 0, 0)
@@ -555,8 +561,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.3, 2.7, -18)
 [node name="Workshop" parent="Environment/FillLights" index="6"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13, 2.7, 14.1833)
 
+[node name="Deeper" parent="Environment/FillLights" index="7"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 28, 2.7, 2.3)
+
+[node name="East" parent="Environment/FillLights" index="8"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 33.9, 2.7, 1.6)
+
 [node name="FunctionalFixtures" parent="." unique_id=1215529146 instance=ExtResource("5_fixtures")]
-collection_storage_units = [NodePath("SM_MetalShelves_GalleryA_West"), NodePath("SM_MetalShelves_GalleryB_North"), NodePath("SM_ventilated_locker_GalleryC_West"), NodePath("ModularRack_GalleryB_Initial"), NodePath("ModularRack_GalleryA_02"), NodePath("ModularRack_GalleryB_01"), NodePath("ModularRack_GalleryB_02"), NodePath("ModularRack_GalleryC_01"), NodePath("ModularRack_GalleryC_02"), NodePath("ModularRack_GalleryD_01"), NodePath("ModularRack_GalleryD_02")]
+collection_storage_units = Array[NodePath]([NodePath("SM_MetalShelves_GalleryA_West"), NodePath("SM_MetalShelves_GalleryB_North"), NodePath("SM_ventilated_locker_GalleryC_West"), NodePath("ModularRack_GalleryB_Initial"), NodePath("ModularRack_GalleryA_02"), NodePath("ModularRack_GalleryB_01"), NodePath("ModularRack_GalleryB_02"), NodePath("ModularRack_GalleryC_01"), NodePath("ModularRack_GalleryC_02"), NodePath("ModularRack_GalleryD_01"), NodePath("ModularRack_GalleryD_02")])
 
 [node name="SM_MetalShelves_GalleryA_West" parent="FunctionalFixtures" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4.28, 0, -2.616217)
@@ -608,14 +620,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
 
 [node name="Shape" parent="FunctionalFixtures/ModularRack_GalleryB_Initial/MovementCollision" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_du0t1")
+shape = SubResource("BoxShape3D_uww01")
 
 [node name="FixedLadder_GalleryB_Initial" parent="FunctionalFixtures" unique_id=806369216 instance=ExtResource("42_ladder")]
 transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -0.956361, 0, -6.061095)
 ladder_height_m = 2.92
 
 [node name="ModularRack_GalleryA_02" parent="FunctionalFixtures" unique_id=1800600001 instance=ExtResource("41_modular_rack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.05, 0, -8.79)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -4.410106, 0, -7.14457)
 rack_length_m = 4.04
 rack_depth_m = 0.82
 frame_height_m = 3.0
@@ -652,10 +664,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
 
 [node name="Shape" parent="FunctionalFixtures/ModularRack_GalleryA_02/MovementCollision" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_rack_GalleryA_02")
+shape = SubResource("BoxShape3D_wmf8m")
 
 [node name="FixedLadder_GalleryA_02" parent="FunctionalFixtures" unique_id=1800600010 instance=ExtResource("42_ladder")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.195045, 0, -8.3471074)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, -3.968369, 0, -7.293099)
 ladder_height_m = 2.92
 
 [node name="ModularRack_GalleryB_01" parent="FunctionalFixtures" unique_id=1800600011 instance=ExtResource("41_modular_rack")]
@@ -696,14 +708,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
 
 [node name="Shape" parent="FunctionalFixtures/ModularRack_GalleryB_01/MovementCollision" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_rack_GalleryB_01")
+shape = SubResource("BoxShape3D_jn6lb")
 
 [node name="FixedLadder_GalleryB_01" parent="FunctionalFixtures" unique_id=1800600020 instance=ExtResource("42_ladder")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 12.3071074, 0, -2.754955)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 12.307107, 0, -2.754955)
 ladder_height_m = 2.92
 
 [node name="ModularRack_GalleryB_02" parent="FunctionalFixtures" unique_id=1800600021 instance=ExtResource("41_modular_rack")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.36, 0, -7.75)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 7.586254, 0, -7.357714)
 rack_length_m = 4.04
 rack_depth_m = 0.82
 frame_height_m = 3.0
@@ -740,10 +752,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
 
 [node name="Shape" parent="FunctionalFixtures/ModularRack_GalleryB_02/MovementCollision" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_rack_GalleryB_02")
+shape = SubResource("BoxShape3D_du0t1")
 
 [node name="FixedLadder_GalleryB_02" parent="FunctionalFixtures" unique_id=1800600030 instance=ExtResource("42_ladder")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 9.505045, 0, -7.3071074)
+transform = Transform3D(-4.371139e-08, 0, 1, 0, 1, 0, -1, 0, -4.371139e-08, 8.020333, 0, -7.5273232)
 ladder_height_m = 2.92
 
 [node name="ModularRack_GalleryC_01" parent="FunctionalFixtures" unique_id=1800600031 instance=ExtResource("41_modular_rack")]
@@ -784,7 +796,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
 
 [node name="Shape" parent="FunctionalFixtures/ModularRack_GalleryC_01/MovementCollision" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_rack_GalleryC_01")
+shape = SubResource("BoxShape3D_e78ty")
 
 [node name="FixedLadder_GalleryC_01" parent="FunctionalFixtures" unique_id=1800600040 instance=ExtResource("42_ladder")]
 transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 0.5971074, 0, 10.615045)
@@ -828,10 +840,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
 
 [node name="Shape" parent="FunctionalFixtures/ModularRack_GalleryC_02/MovementCollision" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_rack_GalleryC_02")
+shape = SubResource("BoxShape3D_7gnqw")
 
 [node name="FixedLadder_GalleryC_02" parent="FunctionalFixtures" unique_id=1800600050 instance=ExtResource("42_ladder")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.2571074, 0, 6.795045)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 3.2571075, 0, 6.795045)
 ladder_height_m = 2.92
 
 [node name="ModularRack_GalleryD_01" parent="FunctionalFixtures" unique_id=1800600051 instance=ExtResource("41_modular_rack")]
@@ -872,10 +884,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
 
 [node name="Shape" parent="FunctionalFixtures/ModularRack_GalleryD_01/MovementCollision" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_rack_GalleryD_01")
+shape = SubResource("BoxShape3D_kdg1h")
 
 [node name="FixedLadder_GalleryD_01" parent="FunctionalFixtures" unique_id=1800600060 instance=ExtResource("42_ladder")]
-transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7.3928926, 0, 13.304955)
+transform = Transform3D(0, 0, 1, 0, 1, 0, -1, 0, 0, 7.392893, 0, 13.304955)
 ladder_height_m = 2.92
 
 [node name="ModularRack_GalleryD_02" parent="FunctionalFixtures" unique_id=1800600061 instance=ExtResource("41_modular_rack")]
@@ -916,10 +928,10 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.4, 0)
 
 [node name="Shape" parent="FunctionalFixtures/ModularRack_GalleryD_02/MovementCollision" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
-shape = SubResource("BoxShape3D_rack_GalleryD_02")
+shape = SubResource("BoxShape3D_pvnnl")
 
 [node name="FixedLadder_GalleryD_02" parent="FunctionalFixtures" unique_id=1800600070 instance=ExtResource("42_ladder")]
-transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 12.9071074, 0, 13.045045)
+transform = Transform3D(0, 0, -1, 0, 1, 0, 1, 0, 0, 12.907107, 0, 13.045045)
 ladder_height_m = 2.92
 
 [node name="DevelopmentSetup" parent="." unique_id=1793037051 instance=ExtResource("6_development")]
@@ -937,43 +949,43 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.632651, 0, 3.9566329)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.48, 0, -1.28)
 
 [node name="CerealBox_A" parent="DevelopmentSetup/SeedItems" index="0"]
-transform = Transform3D(0.9848077, 0, 0.17364825, 0, 1, 0, -0.17364825, 0, 0.9848077, -12.459201, 0.88390252, 3.9438574)
+transform = Transform3D(0.9848077, 0, 0.17364825, 0, 1, 0, -0.17364825, 0, 0.9848077, -12.459201, 0.88390255, 3.9438574)
 
 [node name="CerealBox_B" parent="DevelopmentSetup/SeedItems" index="1"]
-transform = Transform3D(0.99254614, 0, -0.121869296, 0, 1, 0, 0.121869296, 0, 0.99254614, -12.2562895, 0.88390252, 3.7036588)
+transform = Transform3D(0.99254614, 0, -0.121869296, 0, 1, 0, 0.121869296, 0, 0.99254614, -12.2562895, 0.88390255, 3.7036588)
 
 [node name="CerealBox_2" parent="DevelopmentSetup/SeedItems" index="2"]
-transform = Transform3D(0.9961947, 0, 0.087155774, 0, 1, 0, -0.087155774, 0, 0.9961947, -12.369822, 0.88390252, 3.4810789)
+transform = Transform3D(0.9961947, 0, 0.087155774, 0, 1, 0, -0.087155774, 0, 0.9961947, -12.369822, 0.88390255, 3.4810789)
 
 [node name="SodaCan_A" parent="DevelopmentSetup/SeedItems" index="3"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.233696, 0.96, 4.2606974)
 
 [node name="SodaCan_B" parent="DevelopmentSetup/SeedItems" index="4"]
-transform = Transform3D(0.9902681, 0, 0.13917276, 0, 1, 0, -0.13917276, 0, 0.9902681, -12.268541, 0.95314041, 4.0972023)
+transform = Transform3D(0.9902681, 0, 0.13917276, 0, 1, 0, -0.13917276, 0, 0.9902681, -12.268541, 0.95314044, 4.0972023)
 
 [node name="SodaCan_Classic" parent="DevelopmentSetup/SeedItems" index="5"]
 transform = Transform3D(0.99452186, 0, -0.1045287, 0, 1, 0, 0.1045287, 0, 0.99452186, -12.379867, 0.96, 4.2833576)
 
 [node name="MedKit_A" parent="DevelopmentSetup/SeedItems" index="6"]
-transform = Transform3D(0.9961947, 0, -0.087155774, 0, 1, 0, 0.087155774, 0, 0.9961947, -7.19206619, 0.93750706, 0.22878132)
+transform = Transform3D(0.9961947, 0, -0.087155774, 0, 1, 0, 0.087155774, 0, 0.9961947, -7.192066, 0.93750703, 0.22878131)
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/MedKit_A" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.15095615, 0, 0.1597426)
 
 [node name="MedKit_B" parent="DevelopmentSetup/SeedItems" index="7"]
-transform = Transform3D(0.99452186, 0, 0.1045287, 0, 1, 0, -0.1045287, 0, 0.99452186, -8.81662989, 0.93750706, 3.29372535)
+transform = Transform3D(0.99452186, 0, 0.1045287, 0, 1, 0, -0.1045287, 0, 0.99452186, -8.81663, 0.93750703, 3.2937253)
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/MedKit_B" index="0"]
 transform = Transform3D(1.0000007, 0, -2.9802322e-08, 0, 1, 0, 2.9802322e-08, 0, 1.0000007, 1.8671675, 0, -4.6859646)
 
 [node name="Book" parent="DevelopmentSetup/SeedItems" index="8"]
-transform = Transform3D(0.9986295, 0, 0.05233598, 0, 1, 0, -0.05233598, 0, 0.9986295, -7.98017263, 0.90198055, 3.43496022)
+transform = Transform3D(0.9986295, 0, 0.05233598, 0, 1, 0, -0.05233598, 0, 0.9986295, -7.9801726, 0.9019806, 3.4349601)
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Book" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.6110072, 0, -3.525773)
 
 [node name="Book2" type="Node3D" parent="DevelopmentSetup/SeedItems" index="9" unique_id=1871088161]
-transform = Transform3D(0.9986295, 0, 0.05233598, 0, 1, 0, -0.05233598, 0, 0.9986295, -7.68592834, 0.90198055, 0.20301089)
+transform = Transform3D(0.9986295, 0, 0.05233598, 0, 1, 0, -0.05233598, 0, 0.9986295, -7.6859283, 0.9019806, 0.20301089)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000030"
 
@@ -981,19 +993,19 @@ item_id = &"loot_000030"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.103542805, 0, -0.030592084)
 
 [node name="CDStack_A" parent="DevelopmentSetup/SeedItems" index="10"]
-transform = Transform3D(0.9781475, 0, 0.20791216, 0, 1, 0, -0.20791216, 0, 0.9781475, -9.8603425, 0.88330003, 3.11715231)
+transform = Transform3D(0.9781475, 0, 0.20791216, 0, 1, 0, -0.20791216, 0, 0.9781475, -9.860342, 0.8833, 3.1171522)
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/CDStack_A" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.9768715, 0, -3.018014)
 
 [node name="CDStack_B" parent="DevelopmentSetup/SeedItems" index="11"]
-transform = Transform3D(0.9876883, 0, -0.15643482, 0, 1, 0, 0.15643482, 0, 0.9876883, -8.73017263, 0.88330003, 3.49381576)
+transform = Transform3D(0.9876883, 0, -0.15643482, 0, 1, 0, 0.15643482, 0, 0.9876883, -8.730172, 0.8833, 3.4938157)
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/CDStack_B" index="0"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.8207202, 0, -4.026299)
 
 [node name="CDStack_B2" type="Node3D" parent="DevelopmentSetup/SeedItems" index="12" unique_id=156528063]
-transform = Transform3D(0.9876883, 0, -0.15643482, 0, 1, 0, 0.15643482, 0, 0.9876883, -8.35927725, 0.88330003, 3.52744827)
+transform = Transform3D(0.9876883, 0, -0.15643482, 0, 1, 0, 0.15643482, 0, 0.9876883, -8.359278, 0.8833, 3.5274482)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000031"
 
@@ -1001,7 +1013,7 @@ item_id = &"loot_000031"
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.49883223, 0, -3.770858)
 
 [node name="Hammer" parent="DevelopmentSetup/SeedItems" index="13"]
-transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -8.03017235, 0.88086745, 3.68699727)
+transform = Transform3D(0.17364822, 0, 0.9848077, 0, 1, 0, -0.9848077, 0, 0.17364822, -8.030172, 0.8808674, 3.6869972)
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Hammer" index="0"]
 transform = Transform3D(1.0000006, 0, -4.4703484e-08, 0, 1, 0, 4.4703484e-08, 0, 1.0000006, 4.000502, 0, 0.39388704)
@@ -1105,14 +1117,14 @@ item_id = &"loot_000016"
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Fuel_GasCanister" unique_id=474377810 instance=ExtResource("21_gas_canister")]
 
 [node name="Fuel_GasCylinder" type="Node3D" parent="DevelopmentSetup/SeedItems" index="28" unique_id=224695008]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.74921751, 0.884, -1.21056738)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.7492175, 0.884, -1.2105674)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000017"
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Fuel_GasCylinder" unique_id=1229911730 instance=ExtResource("22_gas_cylinder")]
 
 [node name="Fuel_PropaneTank" type="Node3D" parent="DevelopmentSetup/SeedItems" index="29" unique_id=880024568]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.73740482, 0.884, -1.65811148)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.737405, 0.884, -1.6581115)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000018"
 
@@ -1139,78 +1151,78 @@ item_id = &"loot_000021"
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Hydration_OrangeJuice" unique_id=578109121 instance=ExtResource("26_orange_juice")]
 
-[node name="Medical_Antibiotics" type="Node3D" parent="DevelopmentSetup/SeedItems" index="34" unique_id=1390819660]
+[node name="Medical_Antibiotics" type="Node3D" parent="DevelopmentSetup/SeedItems" index="33" unique_id=1390819660]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.0920925, 0.884, 3.234186)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000025"
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Medical_Antibiotics" unique_id=1447809901 instance=ExtResource("28_antibiotics")]
 
-[node name="Medical_Bandages" type="Node3D" parent="DevelopmentSetup/SeedItems" index="35" unique_id=324669026]
+[node name="Medical_Bandages" type="Node3D" parent="DevelopmentSetup/SeedItems" index="34" unique_id=324669026]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.341123, 0.884, 3.2278805)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000026"
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Medical_Bandages" unique_id=1664316562 instance=ExtResource("29_bandages")]
 
-[node name="Medical_CoughSyrup" type="Node3D" parent="DevelopmentSetup/SeedItems" index="36" unique_id=534833019]
+[node name="Medical_CoughSyrup" type="Node3D" parent="DevelopmentSetup/SeedItems" index="35" unique_id=534833019]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -12.574538, 0.885, 3.2459273)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000027"
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Medical_CoughSyrup" unique_id=1325798666 instance=ExtResource("30_cough_syrup")]
 
-[node name="Morale_Ball" type="Node3D" parent="DevelopmentSetup/SeedItems" index="37" unique_id=1753027981]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.48560143, 0.966, -1.22143831)
+[node name="Morale_Ball" type="Node3D" parent="DevelopmentSetup/SeedItems" index="36" unique_id=1753027981]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.4856014, 0.966, -1.2214383)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000029"
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Morale_Ball" unique_id=41279326 instance=ExtResource("31_ball")]
 
-[node name="Protection_Armor" type="Node3D" parent="DevelopmentSetup/SeedItems" index="38" unique_id=1440081977]
+[node name="Protection_Armor" type="Node3D" parent="DevelopmentSetup/SeedItems" index="37" unique_id=1440081977]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.651269, 0.885, 4.3125296)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000032"
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Protection_Armor" unique_id=1619344183 instance=ExtResource("32_armor")]
 
-[node name="Protection_Boots" type="Node3D" parent="DevelopmentSetup/SeedItems" index="39" unique_id=223773383]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.15735674, 0.906, -0.80910959)
+[node name="Protection_Boots" type="Node3D" parent="DevelopmentSetup/SeedItems" index="38" unique_id=223773383]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.1573567, 0.906, -0.80910957)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000033"
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Protection_Boots" unique_id=424500004 instance=ExtResource("33_boots")]
 
-[node name="Protection_HardHat" type="Node3D" parent="DevelopmentSetup/SeedItems" index="40" unique_id=325258629]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.56850481, 0.884, -1.04700413)
+[node name="Protection_HardHat" type="Node3D" parent="DevelopmentSetup/SeedItems" index="39" unique_id=325258629]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.568505, 0.884, -1.0470041)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000035"
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Protection_HardHat" unique_id=1276742245 instance=ExtResource("34_hardhat")]
 
-[node name="Weapons_AssaultRifle" type="Node3D" parent="DevelopmentSetup/SeedItems" index="41" unique_id=1289689092]
-transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, -12.74370525, 0.92949214, -0.80373099)
+[node name="Weapons_AssaultRifle" type="Node3D" parent="DevelopmentSetup/SeedItems" index="40" unique_id=1289689092]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, -12.743705, 0.9294921, -0.80373096)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000038"
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Weapons_AssaultRifle" unique_id=1094076674 instance=ExtResource("35_rifle")]
 
-[node name="Weapons_Pistol" type="Node3D" parent="DevelopmentSetup/SeedItems" index="42" unique_id=292585516]
-transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -13.31641052, 0.9029069, -0.6847749)
+[node name="Weapons_Pistol" type="Node3D" parent="DevelopmentSetup/SeedItems" index="41" unique_id=292585516]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, -13.31641, 0.9029069, -0.6847749)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000039"
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Weapons_Pistol" unique_id=36752917 instance=ExtResource("36_pistol")]
 
-[node name="Weapons_Shotgun" type="Node3D" parent="DevelopmentSetup/SeedItems" index="43" unique_id=166743235]
-transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, -11.72234486, 0.90833357, -0.93020728)
+[node name="Weapons_Shotgun" type="Node3D" parent="DevelopmentSetup/SeedItems" index="42" unique_id=166743235]
+transform = Transform3D(1.9106855e-15, 4.371139e-08, 1, 1, -4.371139e-08, 0, 4.371139e-08, 1, -4.371139e-08, -11.722344, 0.9083336, -0.93020725)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000040"
 
 [node name="Visual" parent="DevelopmentSetup/SeedItems/Weapons_Shotgun" unique_id=17234926 instance=ExtResource("37_shotgun")]
 
-[node name="Weapons_Hammer3" type="Node3D" parent="DevelopmentSetup/SeedItems" index="44" unique_id=796654421]
-transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -11.48772095, 0.92970207, -0.77097133)
+[node name="Weapons_Hammer3" type="Node3D" parent="DevelopmentSetup/SeedItems" index="43" unique_id=796654421]
+transform = Transform3D(-4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0, 0, 1, -11.4877205, 0.92970204, -0.77097136)
 script = ExtResource("5_8pqnk")
 item_id = &"loot_000041"
 
@@ -1397,7 +1409,7 @@ material_override = SubResource("shaft_StandardMaterial3D_ub82l")
 mesh = SubResource("shaft_ArrayMesh_pw0i7")
 
 [node name="ReceivingSetDressing" type="Node3D" parent="." unique_id=71069160]
-position = Vector3(6.75, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, 0)
 metadata/purpose = "Human-authored Receiving art; identity organization, editable in this scene"
 
 [node name="ReceivingDecals" type="Node3D" parent="ReceivingSetDressing" unique_id=1970938110]
@@ -1915,14 +1927,14 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.00096345274, 0.43501136, 0
 shape = SubResource("Receiving_BlueBarrelMovement_Body")
 
 [node name="ReceivingLiftMonitor" type="Node3D" parent="." unique_id=1786126556]
-position = Vector3(6.75, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, 0)
 
 [node name="SM_KB3D_CPP_PropTV_A" parent="ReceivingLiftMonitor" unique_id=1847863322 instance=ExtResource("151_kr55y")]
 transform = Transform3D(1.235, 0, 0, 0, 1.22, 0, 0, 0, 1.665, -36.277256, 2.0607827, -3.2622252)
 
 [node name="Mesh" parent="ReceivingLiftMonitor/SM_KB3D_CPP_PropTV_A" index="0" unique_id=208583326]
 transform = Transform3D(1, 0, 0, 0, 0.9999998, 0, 0, 0, 1, 0.016489029, 0, 0.02396071)
-surface_material_override/1 = SubResource("StandardMaterial3D_e78ty")
+surface_material_override/1 = SubResource("StandardMaterial3D_2jn0f")
 
 [node name="PhosphorDisplay" parent="ReceivingLiftMonitor" unique_id=352976086 instance=ExtResource("154_crt_display")]
 
@@ -1942,7 +1954,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -23.78431, 3.7066905, 1.16571
 metadata/purpose = "Visual-only user wear; drag approved presets here and edit their instance roots"
 
 [node name="Receiving" type="Node3D" parent="AuthoredWear" unique_id=547755799]
-position = Vector3(6.75, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.75, 0, 0)
 
 [node name="OilStainSemlsbi" parent="AuthoredWear/Receiving" unique_id=1221535767 instance=ExtResource("158_5uhxw")]
 transform = Transform3D(0.4970189, -0.86773974, -3.7930107e-08, 0, -4.371139e-08, 1, -0.86773974, -0.4970189, -2.1725386e-08, -34.50549, 0, 3.103183)

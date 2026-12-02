@@ -287,32 +287,47 @@ func open_shell(directory: String) -> void:
 	current_scene = shell
 	shell.set_process(false)
 
-func prove_compatibility(schema_seven: Dictionary) -> void:
+func prove_compatibility(original: Dictionary) -> void:
+	var previous := original.duplicate(true)
+	previous.kitchen.config.revision = 2
+	previous.kitchen.config.interval = Vector2i(180, 300)
+	previous.kitchen.config.proposal = Vector2i(60, 80)
+	var timing := RandomNumberGenerator.new()
+	timing.seed = previous.kitchen.timing_seed
+	previous.kitchen.first_at = timing.randi_range(180, 300)
+	previous.kitchen.next_at = previous.kitchen.first_at
+	previous.kitchen.timing_state = timing.state
+	prove_preserved_slot(previous, "previous-kitchen", "Invalid Kitchen schedule")
+
+	var schema_seven := original.duplicate(true)
 	schema_seven.schema = 7
 	schema_seven.erase("kitchen")
 	schema_seven.erase("fuel")
 	schema_seven.receiving.cycle.erase("start_due_at")
 	schema_seven.receiving.cycle.erase("last_turnaround_at")
+	prove_preserved_slot(schema_seven, "incinerator", "schema 7")
+
+func prove_preserved_slot(state: Dictionary, label: String, error_text: String) -> void:
 	current_scene = null
 	shell.free()
-	var directory := ProjectSettings.globalize_path("user://kitchen-legacy/collection")
+	var directory := ProjectSettings.globalize_path("user://kitchen-legacy/%s/collection" % label)
 	DirAccess.make_dir_recursive_absolute(directory)
-	var old := directory.path_join("Save_incinerator.json")
+	var old := directory.path_join("Save_%s.json" % label)
 	var pointer := directory.path_join(SaveService.POINTER)
-	write_text(old, Codec.new().stringify(schema_seven))
+	write_text(old, Codec.new().stringify(state))
 	write_text(pointer, JSON.stringify({"snapshot": old.get_file()}))
 	var old_hash := FileAccess.get_sha256(old)
 	var pointer_hash := FileAccess.get_sha256(pointer)
 	open_shell(directory)
-	check(shell.continue_button.disabled and shell.status_label.text.contains("schema 7")
-		and not shell.continue_run() and FileAccess.get_sha256(pointer) == pointer_hash, "schema 7 is incompatible without changing its active pointer")
+	check(shell.continue_button.disabled and shell.status_label.text.contains(error_text)
+		and not shell.continue_run() and FileAccess.get_sha256(pointer) == pointer_hash, label + " is incompatible without changing its active pointer")
 	shell.request_new_run()
 	shell.cancel_new_run()
 	check(FileAccess.get_sha256(pointer) == pointer_hash, "cancel New Run keeps the old pointer")
 	shell.request_new_run()
 	shell.confirm_new_run()
 	check(service.load_snapshot().ok and service.load_snapshot().snapshot.schema == Snapshot.SCHEMA and FileAccess.get_sha256(old) == old_hash
-		and FileAccess.get_sha256(pointer) != pointer_hash, "confirmed New Run repoints to the current schema and retains schema 7 bytes")
+		and FileAccess.get_sha256(pointer) != pointer_hash, "confirmed New Run retains the incompatible snapshot bytes: " + label)
 
 func write_text(path: String, data: String) -> void:
 	var file := FileAccess.open(path, FileAccess.WRITE)

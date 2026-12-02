@@ -2,6 +2,7 @@ extends SceneTree
 
 # Catches early reveal, stale TAKE, cue-driven closing, premature retirement,
 # mock CRT counts, shared warning writes and moving authored art.
+const Ledger = preload("res://gameplay/run/supply_ledger.gd")
 const WingScene = preload("res://gameplay/logistics_wing/wing_gameplay.tscn")
 const CarriedScript = preload("res://carried_items.gd")
 const SourceScript = preload("res://receiving/prototype_loot_source.gd")
@@ -57,6 +58,8 @@ func run_suite() -> void:
 		return
 	cycle.set_process(false) # Feed real logic bounded deltas; retain real cargo/art/audio.
 	var manager: ReceivingManager = runtime.receiving_manager
+	var ledger := Ledger.new()
+	cycle.presentation_committed = ledger.present
 	var presenter = runtime.deck_presenter
 	var ui = wing.get_node("ReceivingLiftMonitor/PhosphorDisplay/ScreenViewport/Interface")
 	var warning_light := wing.get_node_or_null("Environment/ReceivingLighting/WarningFixtures/W1/Fixture/WarningLight") as OmniLight3D
@@ -77,6 +80,10 @@ func run_suite() -> void:
 		check(audio.global_position.distance_to(Vector3(-29.415, 1.486, -.019)) < .001 and audio.max_distance <= 24, name + " positional bounded attenuation")
 	cycle.state_changed.connect(func(state: int):
 		states.append(state)
+		if state == ReceivingLiftCycle.State.OPEN:
+			check(ledger.capture_state().presented.has(manager.get_active_batch_id()), "OPEN observers already see the committed Ledger marker")
+		elif state in [ReceivingLiftCycle.State.ARRIVAL, ReceivingLiftCycle.State.SEALED_READY, ReceivingLiftCycle.State.REVEALING]:
+			check(not ledger.capture_state().presented.has(manager.get_active_batch_id()), "unrevealed cargo is absent from Received")
 		if state == 2:
 			check_blocked(presenter, wing, "SEALED_READY")
 			check_display(ui, "INCOMING", "%02d" % manager.get_active_batch().entries.size(), "00", "DELIVERING CARGO")
@@ -111,6 +118,14 @@ func run_suite() -> void:
 	check_blocked(presenter, wing, "REVEALING")
 	cycle._process(4.0)
 	check(cycle.get_cycle_state() == 4 and is_equal_approx(door.position.y, 3.1416707), "fully-open-only OPEN")
+	var expected := {}
+	for category: String in ledger.CATEGORIES: expected[category] = 0
+	for entry: LootBatchEntry in batch.entries:
+		var definition: ItemDefinition = runtime.item_catalog.get_definition_by_id(entry.definition_id)
+		expected[definition.storage_category] += definition.utility_value
+	var original := ledger.summary()
+	for category: String in ledger.CATEGORIES:
+		check(original[category].received == expected[category], "entire original manifest at OPEN: " + category)
 	check_display(ui, "OPEN", deck_text, "00", "LOOT READY FOR PICK-UP")
 	check(warning.emission.g > warning.emission.r and is_equal_approx(warning.emission_energy_multiplier, .35), "subdued steady green")
 	if warning_light != null:
@@ -171,6 +186,7 @@ func run_suite() -> void:
 	cycle._process(2.0)
 	await process_frame
 	await create_timer(.3).timeout
+	check(ledger.summary() == original, "TAKE and completed turnaround preserve whole-batch totals")
 	check(not cycle.is_busy() and manager.get_active_batch() == null and presenter.get_materialized_fixture_nodes().is_empty(), "completed turnaround retires concealed fixtures")
 	check(states == [1, 2, 3, 4, 5, 0], "exact automatic state order")
 	check_fitting(door, authored)
@@ -195,7 +211,7 @@ func check_display(ui: Node, status: String, deck: String, queue: String, footer
 	_pending_helpers += 1
 	check(ui.get_node("Status").text == "STATUS : " + status, "CRT status " + status)
 	check(ui.get_node("Deck").text == "DECK   : " + deck, "CRT deck " + deck)
-	check(ui.get_node("Queue").text == "QUEUE  : " + queue, "CRT queue " + queue)
+	check(ui.get_node("Queue").text == "QUEUE  : " + queue + " / 02", "CRT queue " + queue)
 	check(ui.get_node("Waiting").text == footer, "CRT footer " + footer)
 	_pending_helpers -= 1
 
@@ -223,13 +239,13 @@ func test_queue_readout(runtime: Node, ui: Node) -> void:
 		var batch = SourceScript.new().generate_committed_batch(runtime.item_catalog, runtime.prototype_loot_pool, "queue_%d" % index, 1842, 9001, 24)
 		check(PlannerScript.new().prepare(batch, runtime.item_catalog, runtime.deck_profile).succeeded, "queue control prepares")
 		batches.append(batch)
-	check(ui.get_node("Queue").text == "QUEUE  : 00", "prepared undelivered commitments excluded")
+	check(ui.get_node("Queue").text == "QUEUE  : 00 / 02", "prepared undelivered commitments excluded")
 	check(runtime.receiving_manager.deposit_batch(batches[0]), "active admitted")
 	check(runtime.receiving_manager.deposit_batch(batches[1]), "first waiting batch admitted")
-	check(ui.get_node("Queue").text == "QUEUE  : 01", "queue excludes active")
+	check(ui.get_node("Queue").text == "QUEUE  : 01 / 02", "queue excludes active")
 	check(runtime.receiving_manager.deposit_batch(batches[2]), "second waiting batch admitted")
-	check(ui.get_node("Queue").text == "QUEUE  : 02", "actual queue reaches two")
-	check(not runtime.receiving_manager.deposit_batch(batches[3]) and ui.get_node("Queue").text == "QUEUE  : 02", "capacity rejection preserves readout")
+	check(ui.get_node("Queue").text == "QUEUE  : 02 / 02", "actual queue reaches two")
+	check(not runtime.receiving_manager.deposit_batch(batches[3]) and ui.get_node("Queue").text == "QUEUE  : 02 / 02", "capacity rejection preserves readout")
 	_pending_helpers -= 1
 
 
@@ -247,6 +263,8 @@ func test_failed_staging() -> void:
 	var cycle = runtime.lift_cycle
 	cycle.set_process(false)
 	var other_profile = runtime.deck_profile.duplicate(true)
+	var ledger := Ledger.new()
+	cycle.presentation_committed = ledger.present
 	other_profile.profile_id = &"incompatible_test_profile"
 	var batch = SourceScript.new().generate_committed_batch(runtime.item_catalog, runtime.prototype_loot_pool, "unstaged", 1842, 9001, 24)
 	check(PlannerScript.new().prepare(batch, runtime.item_catalog, other_profile).succeeded, "incompatible control retains exact prepared content")
@@ -255,6 +273,7 @@ func test_failed_staging() -> void:
 	cycle.get_node("Arrival").stop()
 	cycle._process(100.0)
 	check(cycle.get_cycle_state() == 1 and not cycle.can_take_receiving() and runtime.deck_presenter.get_materialized_world_items().is_empty(), "cue completion cannot bypass failed staging")
+	check(not cycle._set_state(ReceivingLiftCycle.State.OPEN) and ledger.capture_state().presented.is_empty(), "failed reveal earns no Received")
 	check(var_to_bytes(batch.to_snapshot()) == commitment and runtime.receiving_manager.get_active_batch() == batch, "failed staging never retires or rerolls cargo")
 	await create_timer(.6).timeout
 	wing.free()

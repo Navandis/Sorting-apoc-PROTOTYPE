@@ -2,11 +2,14 @@ extends RefCounted
 
 const Config := preload("res://gameplay/fuel/fuel_test_config.gd")
 
+signal supply_spent(lane: String, raw: int)
 signal power_changed
 
 var capacity: float
 var _clock: RefCounted
 var _other_consumer_has_spent: Callable
+var rules_at_commit: Callable
+var _powered_before_anchor := 0.0
 var _anchor_at := 0.0
 var _anchor_reserve := 0.0
 var _observed_band := 3
@@ -19,6 +22,7 @@ func _init(clock: RefCounted, other_consumer_has_spent: Callable = Callable(), t
 	capacity = tank_capacity
 
 func initialize() -> void:
+	_powered_before_anchor = 0.0
 	_anchor_at = _clock.elapsed
 	_anchor_reserve = Config.STARTING_RESERVE
 	_observed_band = band()
@@ -26,6 +30,16 @@ func initialize() -> void:
 
 func reserve() -> float:
 	return Config.reserve_at(_anchor_reserve, _anchor_at, _clock.elapsed)
+
+## Cumulative active seconds with reserve at or above the Project threshold.
+func powered_seconds() -> float:
+	return _powered_before_anchor + Config.powered_interval(_anchor_reserve, _anchor_at, _clock.elapsed)
+
+func powered_deadline(target: float) -> float:
+	var duration := target - _powered_before_anchor
+	if duration <= maxf(0.0, (_anchor_reserve - Config.PROJECT_MINIMUM) * Config.SECONDS_PER_UTILITY):
+		return _anchor_at + duration
+	return INF
 
 func band() -> int:
 	return Config.band_at(_anchor_reserve, _anchor_at, _clock.elapsed)
@@ -100,18 +114,22 @@ func contribute(carry: CarriedItems, expected: ItemInstance, has_access: Callabl
 	return quote
 
 func _commit(item: ItemInstance, quote: Dictionary) -> void:
+	_powered_before_anchor = powered_seconds()
 	_anchor_at = _clock.elapsed
 	_anchor_reserve = quote.after
 	_receipts[item.instance_id] = {"item_id": item.instance_id, "definition_id": String(item.definition.item_id),
 		"contaminated": item.contaminated, "raw": quote.raw, "applied": quote.applied,
-		"wasted": quote.wasted, "at": _anchor_at}
+		"wasted": quote.wasted, "at": _anchor_at, "projects": rules_at_commit.call() if rules_at_commit.is_valid() else 0}
+	supply_spent.emit("Fuel", quote.raw)
 	settle_power()
 
 func capture_state() -> Dictionary:
 	return {"config": Config.capture(), "anchor_at": _anchor_at, "anchor_reserve": _anchor_reserve,
+		"powered_before_anchor": _powered_before_anchor,
 		"reserve": reserve(), "receipts": _receipts.values().duplicate(true)}
 
 func restore_state(state: Dictionary) -> void:
+	_powered_before_anchor = state.powered_before_anchor
 	_anchor_at = state.anchor_at
 	_anchor_reserve = state.anchor_reserve
 	_observed_band = band()

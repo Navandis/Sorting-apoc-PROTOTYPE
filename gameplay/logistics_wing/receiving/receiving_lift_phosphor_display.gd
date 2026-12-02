@@ -42,7 +42,7 @@ func _update_readout() -> void:
 	var waiting := _cycle.is_waiting_to_start()
 	ui.get_node("Status").text = "STATUS : " + ("WAITING" if waiting else STATUS[state])
 	ui.get_node("Deck").text = "DECK   : " + ("CLEAR" if count == 0 else "%02d" % count)
-	ui.get_node("Queue").text = "QUEUE  : %02d" % _cycle.get_queued_batch_count()
+	ui.get_node("Queue").text = "QUEUE  : %02d / %02d" % [_cycle.get_queued_batch_count(), _cycle.get_queue_capacity()]
 	_shown_seconds = -1
 	if waiting:
 		_update_wait()

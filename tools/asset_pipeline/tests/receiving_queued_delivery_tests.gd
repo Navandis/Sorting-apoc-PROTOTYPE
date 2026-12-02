@@ -104,7 +104,7 @@ func queued_cycles(incompatible: bool) -> void:
 	else:
 		check(runtime._waiting_debug_batch == null and manager.get_deposited_batch(b.batch_id) == b, "OPEN signal automatically deposits B exactly once")
 	check(manager.get_active_batch() == a and manager.get_queued_batch_ids() == PackedStringArray([b.batch_id]), "exact B queued behind authoritative A")
-	readout(ui, "OPEN", str(a.entries.size()), "01")
+	readout(ui, "OPEN", "%02d" % a.entries.size(), "01")
 	check(not runtime.run_debug_delivery(), "single-delivery helper retains busy rejection")
 	var fixtures: Array = presenter.get_materialized_fixture_nodes()
 	var fixture_ids: Array[int] = []
@@ -138,7 +138,7 @@ func queued_cycles(incompatible: bool) -> void:
 				check(surface.get_stack_id_for_item(entry.item_instance_id).is_empty(), "no A stack reservations survive promotion")
 		check(await open_batch(cycle, presenter, player), "B independently opens automatically")
 		if cycle.get_cycle_state() == 4:
-			readout(ui, "OPEN", str(b.entries.size()), "00")
+			readout(ui, "OPEN", "%02d" % b.entries.size(), "00")
 			await unload(b, presenter, cycle, ui, player.get_node("CarriedItems"), "00", transferred)
 			await depart(cycle, manager, b, null, ui)
 			await process_frame
@@ -166,7 +166,7 @@ func manifest(batch: LootBatch) -> Array[String]:
 	return result
 
 func readout(ui: Node, status: String, deck: String, queue: String) -> void:
-	check(ui.get_node("Status").text == "STATUS : " + status and ui.get_node("Deck").text == "DECK   : " + deck and ui.get_node("Queue").text == "QUEUE  : " + queue, "CRT " + status + "/" + deck + "/" + queue)
+	check(ui.get_node("Status").text == "STATUS : " + status and ui.get_node("Deck").text == "DECK   : " + deck and ui.get_node("Queue").text == "QUEUE  : " + queue + " / 02", "CRT " + status + "/" + deck + "/" + queue)
 
 func blocked(presenter: Node, player: Node, phase: String) -> void:
 	var carried = player.get_node("CarriedItems")
@@ -203,7 +203,7 @@ func unload(batch: LootBatch, presenter: Node, cycle: Node, ui: Node, carried: N
 		check(items[index].pickup_into(carried) and carried.get_selected_item() == exact, "ordinary TAKE transfers exact ItemInstance")
 		transferred[exact.instance_id] = exact
 		check(not items[index].pickup_into(carried), "stale direct TAKE rejected")
-		check(cycle.get_deck_item_count() == items.size() - index - 1 and ui.get_node("Queue").text == "QUEUE  : " + queue, "DECK decrement excludes waiting cargo")
+		check(cycle.get_deck_item_count() == items.size() - index - 1 and ui.get_node("Queue").text == "QUEUE  : " + queue + " / 02", "DECK decrement excludes waiting cargo")
 		carried.remove_item(exact)
 		if real_time:
 			await physics_frame

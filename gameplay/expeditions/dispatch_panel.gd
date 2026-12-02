@@ -146,11 +146,11 @@ func refresh() -> void:
 	var current := {}
 	var projected := {}
 	if can_prepare:
-		current = Outcomes.effects(operations.members, loadout.credited)
+		current = Outcomes.effects(operations.members, loadout.credited, operations.rules())
 		var credits: Dictionary = loadout.credited.duplicate()
 		if preview.status == "eligible":
 			credits[preview.lane] = preview.projected
-		projected = Outcomes.effects(operations.members, credits)
+		projected = Outcomes.effects(operations.members, credits, operations.rules())
 	for lane: String in _lanes:
 		var row: Dictionary = _lanes[lane]
 		if not can_prepare:

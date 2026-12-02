@@ -43,7 +43,8 @@ func run() -> void:
 		"rejected commands leave slots, selection and receipts intact")
 
 	carry.item_removed.connect(func(item: ItemInstance):
-		var receipt: Dictionary = {"item_id": second.instance_id, "definition_id": String(second.definition.item_id), "at": 12.5}
+		var receipt: Dictionary = {"item_id": second.instance_id, "definition_id": String(second.definition.item_id),
+			"at": 12.5, "raw": 0, "contaminated": false}
 		observed = item == second and operations.capture_state().receipts == [receipt] and not carry.get_items().has(second)
 		check(not operations.incinerate(carry, first, can_reach), "reentrant observer cannot consume the next selection"),
 		CONNECT_ONE_SHOT)

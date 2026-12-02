@@ -10,6 +10,7 @@ const WAITING := "awaiting_lift"
 const COMPLETE := "complete"
 const ID_KIND := "expedition"
 
+signal supply_spent(lane: String, raw: int, destination: String)
 signal changed
 
 var ready_count := Config.READY_START
@@ -22,6 +23,7 @@ var rng := RandomNumberGenerator.new()
 var medical := Medical.new()
 var error := ""
 var last_empty_return_at := -INF
+var project_rules: Callable
 var other_consumer_has_spent: Callable
 
 var _identity: RefCounted
@@ -71,9 +73,16 @@ func set_members(count: int) -> bool:
 		return false
 	if count != members:
 		members = count
-		loadout = Loadout.new(members)
+		loadout = Loadout.new(members, rules())
 		_edited()
 	return true
+
+func rules() -> Array:
+	return project_rules.call() if project_rules.is_valid() else []
+
+func refresh_project_rules() -> void:
+	loadout.raw_capacity = Config.raw_capacity(members, rules())
+	_edited()
 
 func return_capacity() -> int:
 	return loadout.raw_capacity - loadout.submitted_bulk()
@@ -134,10 +143,12 @@ func contribute(carry: Node) -> Dictionary:
 func _record_supply() -> void:
 	var receipt: Dictionary = loadout.spent.back()
 	receipt["at"] = _clock.elapsed
+	receipt.projects = rules().size()
 	_spent_ids[receipt.item_id] = true
 	if not is_formed():
 		_form_crew()
 	revision += 1
+	supply_spent.emit(receipt.lane, receipt.raw, "Expedition")
 
 func _form_crew() -> void:
 	loadout.request_id = _identity.allocate(ID_KIND)
@@ -174,7 +185,8 @@ func dispatch(expected_revision: int, confirm_empty_capacity: bool = false) -> D
 	var id: String = loadout.request_id if is_formed() else _identity.next_id(ID_KIND)
 	var before_draw := rng.state
 	var seeds := Outcomes.draw_seeds(rng)
-	var outcome := Outcomes.resolve(members, loadout.credited, capacity, affinities, seeds, _pool)
+	var departure_rules := rules()
+	var outcome := Outcomes.resolve(members, loadout.credited, capacity, affinities, seeds, _pool, departure_rules)
 	var manifest: Array[String] = outcome.manifest
 	var batch_id := ""
 	if not manifest.is_empty():
@@ -192,6 +204,7 @@ func dispatch(expected_revision: int, confirm_empty_capacity: bool = false) -> D
 	var departed_at: float = _clock.elapsed
 	var journey := outcome
 	journey.merge({"members": members, "destination": destination, "departed_at": departed_at,
+		"departure_revision": departure_rules.size(), "admission_revision": -1,
 		"return_at": departed_at + outcome.duration, "handover_at": -1.0, "status": AWAY,
 		"loadout": loadout.capture_state(), "batch_id": batch_id, "seeds": seeds})
 	journeys[id] = journey
@@ -199,7 +212,7 @@ func dispatch(expected_revision: int, confirm_empty_capacity: bool = false) -> D
 	_away_by_destination[destination] = id
 	members = Config.DEFAULT_MEMBERS
 	affinities.clear()
-	loadout = Loadout.new(members)
+	loadout = Loadout.new(members, rules())
 	_edited()
 	return {"ok": true, "id": id}
 
@@ -265,7 +278,9 @@ func _on_admitted(id: String, batch_id: String) -> void:
 func _complete(id: String, at: float) -> void:
 	var journey: Dictionary = journeys[id]
 	var totals := Outcomes.summarize(journey.originals)
-	medical.admit_injured(id, journey.originals, at)
+	var admission_rules := rules()
+	journey.admission_revision = admission_rules.size()
+	medical.admit_injured(id, journey.originals, at, admission_rules)
 	ready_count += totals.healthy + totals.recruits
 	journey.status = COMPLETE
 	journey.handover_at = at
@@ -329,6 +344,7 @@ func _commit_treatment(item: ItemInstance, quote: Dictionary, at: float) -> void
 	_spent_ids[item.instance_id] = true
 	medical.apply_treatment(quote)
 	settle_recovery(at)
+	supply_spent.emit("Medical", quote.raw, "Medical")
 
 func _on_invalidated(id: String, batch_id: String, reason: String) -> void:
 	if error.is_empty() and _active.has(id):
@@ -373,7 +389,7 @@ func restore_state(state: Dictionary) -> void:
 	_index_receipts(_medical_receipts)
 	members = state.draft.members
 	affinities.assign(state.draft.affinities)
-	loadout = Loadout.new(members)
+	loadout = Loadout.new(members, rules())
 	loadout.restore_state(state.draft.loadout.duplicate(true))
 	journeys = state.journeys.duplicate(true)
 	var completed: Array[String] = []

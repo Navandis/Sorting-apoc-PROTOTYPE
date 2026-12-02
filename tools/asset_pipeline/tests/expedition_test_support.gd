@@ -7,7 +7,7 @@ static func seeded_outcome(ops: RefCounted, pool: Dictionary, seed_value: int) -
 	var random := RandomNumberGenerator.new()
 	random.seed = seed_value
 	return Outcomes.resolve(ops.members, ops.loadout.credited, ops.return_capacity(), ops.affinities,
-		Outcomes.draw_seeds(random), pool)
+		Outcomes.draw_seeds(random), pool, ops.rules())
 
 ## Chooses a reproducible input for a particular regression. The real dispatch
 ## still generates and prepares the exact haul through its production owners.

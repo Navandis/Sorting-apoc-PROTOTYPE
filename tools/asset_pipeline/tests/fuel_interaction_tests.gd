@@ -93,7 +93,7 @@ func test_station() -> void:
 	check(fuel_panel._action.text.contains("0.5") and fuel_panel._action.text.contains("3.5"),
 		"live panel reports fractional credit and waste")
 	check(not fuel_panel._result.text.contains("Tank full"), "current headroom clears the obsolete full-tank rejection")
-	check(fuel_panel._permissions.text.contains("Future"), "power permissions identify the future facilities")
+	check(fuel_panel._permissions.text.contains("Technical Room"), "power permission names the Technical Room")
 	await capture_fuel("fuel-fractional")
 	await key_event(KEY_E, true)
 	check(fuel.reserve() == 60.0 and fuel.has_spent_item(later.instance_id) and wing.collection_goal.totals.Fuel == 0,

@@ -199,7 +199,7 @@ billboard = 1
 
 [node name="WorkshopLabel" type="Label3D" parent="OrientationAids"]
 position = Vector3(-11, 2.45, 14.1833)
-text = "WORKSHOP\nSERVICE ROOM"
+text = "TECHNICAL ROOM"
 font_size = 40
 outline_size = 10
 pixel_size = 0.008
@@ -207,7 +207,7 @@ billboard = 1
 
 [node name="SalvagerLabel" type="Label3D" parent="OrientationAids"]
 position = Vector3(-25.61996, 2.55, 17.8666)
-text = "SALVAGER"
+text = "SERVICE SPUR"
 font_size = 44
 outline_size = 10
 pixel_size = 0.008

@@ -11,22 +11,24 @@ var _active: Dictionary = {}
 static func patient_id(expedition_id: String, member_index: int) -> String:
 	return "%s:patient:%d" % [expedition_id, member_index]
 
-static func patient_record(severity: String, admitted_at: float) -> Dictionary:
+static func patient_record(severity: String, admitted_at: float, projects: Array = []) -> Dictionary:
 	var duration := LIGHT_SECONDS if severity == Outcomes.LIGHT else SEVERE_SECONDS
+	if (severity == Outcomes.LIGHT and "minor_injury_care" in projects) or (severity == Outcomes.SEVERE and "trauma_care" in projects):
+		duration *= 0.8
 	return {"severity": severity, "admitted_at": admitted_at, "recovery_at": admitted_at + duration, "recovered": false}
 
-func admit(expedition_id: String, member_index: int, severity: String, at: float) -> void:
+func admit(expedition_id: String, member_index: int, severity: String, at: float, projects: Array = []) -> void:
 	var id := patient_id(expedition_id, member_index)
 	assert(not _patients.has(id) and severity in [Outcomes.LIGHT, Outcomes.SEVERE])
-	var record := patient_record(severity, at)
+	var record := patient_record(severity, at, projects)
 	_patients[id] = record
 	_active[id] = record
 
-func admit_injured(expedition_id: String, originals: Array, at: float) -> void:
+func admit_injured(expedition_id: String, originals: Array, at: float, projects: Array = []) -> void:
 	for index in originals.size():
 		var health: String = originals[index].health
 		if health != Outcomes.HEALTHY:
-			admit(expedition_id, index, health, at)
+			admit(expedition_id, index, health, at, projects)
 
 func active_patients() -> Array:
 	var patients: Array = []

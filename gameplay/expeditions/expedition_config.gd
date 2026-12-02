@@ -32,6 +32,10 @@ static func signature() -> Dictionary:
 		"injury": [BASE_LIGHT_CHANCE, BASE_SEVERE_CHANCE, MAX_PROTECTION_REDUCTION],
 		"max_recruit_chance": MAX_RECRUIT_CHANCE}
 
+static func raw_capacity(members: int, projects: Array) -> int:
+	var base := members * BULK_PER_MEMBER
+	return roundi(base * 1.05) if "packmules" in projects else base
+
 static func targets_for(members: int) -> Dictionary:
 	var targets := {}
 	for lane: String in PER_MEMBER_TARGETS:
@@ -52,8 +56,8 @@ static func valid_destination(id: String) -> bool:
 static func destination_label(id: String) -> String:
 	return id.replace("|", " + ")
 
-static func category_weights(affinities: Array, fitting: Array = CATEGORIES) -> Dictionary:
+static func category_weights(affinities: Array, fitting: Array = CATEGORIES, local_knowledge := false) -> Dictionary:
 	var weights := {}
 	for category: String in fitting:
-		weights[category] = AFFINITY_WEIGHT if affinities.has(category) else OTHER_WEIGHT
+		weights[category] = (13 if local_knowledge else AFFINITY_WEIGHT) if affinities.has(category) else (9 if local_knowledge else OTHER_WEIGHT)
 	return weights

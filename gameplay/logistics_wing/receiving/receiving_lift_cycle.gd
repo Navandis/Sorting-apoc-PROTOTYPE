@@ -32,6 +32,7 @@ const NO_START_DEADLINE := -1.0
 @export_range(1.0, 8.0, 0.1) var audio_unit_size_m := 3.0
 @export_range(8.0, 32.0, 0.5) var audio_max_distance_m := 22.0
 
+var presentation_committed: Callable
 var _manager: ReceivingManager
 var _presenter: ReceivingDeckPresenter
 var _shutter: Node3D
@@ -159,6 +160,9 @@ func get_deck_item_count() -> int:
 			count += 1
 	return count
 
+func get_queue_capacity() -> int:
+	return _manager.queue_capacity if _manager != null else ReceivingManager.MAX_QUEUED_BATCHES
+
 func get_queued_batch_count() -> int:
 	return _manager.get_queued_batch_ids().size() if _manager != null else 0
 
@@ -249,6 +253,8 @@ func _set_state(next: State) -> bool:
 		if not _presenter.reveal_active_batch():
 			_state = previous
 			return false
+		if presentation_committed.is_valid():
+			presentation_committed.call(_manager.get_active_batch())
 	else:
 		_presenter.suspend_pickup()
 	_elapsed = 0.0

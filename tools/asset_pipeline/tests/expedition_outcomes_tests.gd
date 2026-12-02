@@ -43,6 +43,16 @@ func test_effects(rules: GDScript) -> void:
 		and rules.bonus_count(40, 0.0) == 5 and rules.bonus_count(0, 0.0) == 0, "exact Food rounding boundaries")
 	check(rules.injury(0.20, 0.10, 0.199) == "light" and rules.injury(0.20, 0.10, 0.20) == "severe"
 		and rules.injury(0.20, 0.10, 0.301) == "healthy", "one mutually exclusive injury draw")
+	var upgrades := ["route_planning", "packmules", "fieldcraft", "word_of_mouth", "local_knowledge"]
+	var upgraded: Dictionary = rules.effects(4, {}, upgrades)
+	var supplied: Dictionary = rules.effects(4, Config.targets_for(4), upgrades)
+	check(upgraded.duration_range == Vector2(189, 270) and supplied.duration_range == Vector2(141.75, 202.5), "Route Planning before Hydration")
+	check(injury_rates(upgraded, 0.18, 0.09) and injury_rates(supplied, 0.09, 0.045), "Fieldcraft before Protection")
+	check(is_equal_approx(upgraded.recruit_chance, 0.02) and is_equal_approx(supplied.recruit_chance, 0.07), "Word of Mouth at both Morale endpoints")
+	for count in range(1, 5):
+		check(Loadout.new(count, upgrades).raw_capacity == [24, 48, 72, 97][count - 1], "round upgraded team capacity once")
+	var weights := Config.category_weights(["Food", "Fuel"], Config.CATEGORIES, true)
+	check(weights.Food == 13 and weights.Fuel == 13 and weights.Medical == 9 and weights.values().reduce(func(a,b): return a+b) == 80, "16.25% chosen, 11.25% other")
 	test_independent_rolls(rules)
 
 func test_independent_rolls(rules: GDScript) -> void:

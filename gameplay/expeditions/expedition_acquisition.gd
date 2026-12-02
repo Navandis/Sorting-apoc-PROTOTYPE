@@ -25,7 +25,7 @@ static func build_pool(catalog: ItemCatalog) -> Dictionary:
 	return pool
 
 static func sample_ordinary(budget: int, affinities: Array, bias: float,
-		rng: RandomNumberGenerator, pool: Dictionary) -> Array[String]:
+		rng: RandomNumberGenerator, pool: Dictionary, local_knowledge := false) -> Array[String]:
 	var manifest: Array[String] = []
 	while budget > 0:
 		var fitting := {}
@@ -35,16 +35,16 @@ static func sample_ordinary(budget: int, affinities: Array, bias: float,
 				fitting[category] = options
 		if fitting.is_empty():
 			break
-		var item := _draw(fitting, affinities, bias, rng)
+		var item := _draw(fitting, affinities, bias, rng, local_knowledge)
 		manifest.append(String(item.item_id))
 		budget -= item.bulk
 	return manifest
 
 static func sample_bonus(count: int, affinities: Array, bias: float,
-		rng: RandomNumberGenerator, pool: Dictionary) -> Array[String]:
+		rng: RandomNumberGenerator, pool: Dictionary, local_knowledge := false) -> Array[String]:
 	var manifest: Array[String] = []
 	for index in count:
-		manifest.append(String(_draw(pool, affinities, bias, rng).item_id))
+		manifest.append(String(_draw(pool, affinities, bias, rng, local_knowledge).item_id))
 	return manifest
 
 static func item_probabilities(options: Array, bias: float) -> Array[float]:
@@ -62,8 +62,8 @@ static func item_probabilities(options: Array, bias: float) -> Array[float]:
 		probabilities.append(probability)
 	return probabilities
 
-static func _draw(candidates: Dictionary, affinities: Array, bias: float, rng: RandomNumberGenerator) -> ItemDefinition:
-	var weights := Config.category_weights(affinities, candidates.keys())
+static func _draw(candidates: Dictionary, affinities: Array, bias: float, rng: RandomNumberGenerator, local_knowledge: bool) -> ItemDefinition:
+	var weights := Config.category_weights(affinities, candidates.keys(), local_knowledge)
 	var total := 0
 	for weight: int in weights.values():
 		total += weight

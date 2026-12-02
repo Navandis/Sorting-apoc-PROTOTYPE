@@ -8,7 +8,9 @@ const KitchenSnapshot = preload("res://gameplay/kitchen/kitchen_snapshot.gd")
 const WING_PATH := "res://gameplay/logistics_wing/wing_gameplay.tscn"
 const FuelSnapshot := preload("res://gameplay/fuel/fuel_snapshot.gd")
 const FuelConfig := preload("res://gameplay/fuel/fuel_test_config.gd")
-const SCHEMA := 12
+const ProjectSnapshot = preload("res://gameplay/technical_room/technical_room_snapshot.gd")
+const Ledger = preload("res://gameplay/run/supply_ledger.gd")
+const SCHEMA := 13
 const NORMAL_CARRY_BULK := 22
 static var _seed_definitions: Dictionary = {}
 var _error := ""
@@ -58,6 +60,7 @@ func capture(wing: Node) -> Dictionary:
 		"timeline": wing.run_timeline.capture_state(), "goal": wing.collection_goal.capture_state(),
 		"expeditions": expeditions, "incinerator": wing.incinerator.capture_state(),
 		"kitchen": wing.kitchen.capture_state(), "fuel": wing.fuel.capture_state(),
+		"projects": wing.projects.capture_state(), "ledger": wing.ledger.capture_state(),
 		"items": items, "carry": player.carried_items.capture_state(),
 		"hosts": hosts, "surfaces": surfaces, "player": player.capture_state(wing), "receiving": receiving}
 
@@ -107,12 +110,14 @@ func validate(state: Dictionary) -> String:
 		return "This continuation is from the Receiving build (schema 10). Expedition outcomes require a New Run. The previous snapshot is preserved."
 	if state.get("schema") == 11:
 		return "This continuation is from the Expedition outcomes build (schema 11). Medical treatment requires a New Run. The previous snapshot is preserved."
+	if state.get("schema") == 12:
+		return "This Medical continuation uses schema 12. Projects require a New Run. The previous snapshot is preserved."
 	if state.get("schema") != SCHEMA:
 		return "Unsupported save schema %s (collection schema %s required)" % [state.get("schema"), SCHEMA]
 	if not _fields(state, {"schema":TYPE_INT,"content":TYPE_STRING,"run":TYPE_DICTIONARY,"timeline":TYPE_DICTIONARY,"goal":TYPE_DICTIONARY,
 		"items":TYPE_DICTIONARY,"carry":TYPE_DICTIONARY,"hosts":TYPE_ARRAY,"surfaces":TYPE_DICTIONARY,
 		"player":TYPE_DICTIONARY,"receiving":TYPE_DICTIONARY,"expeditions":TYPE_DICTIONARY,
-		"incinerator":TYPE_DICTIONARY,"kitchen":TYPE_DICTIONARY,"fuel":TYPE_DICTIONARY}, "Snapshot"): return _error
+		"incinerator":TYPE_DICTIONARY,"kitchen":TYPE_DICTIONARY,"fuel":TYPE_DICTIONARY,"projects":TYPE_DICTIONARY,"ledger":TYPE_DICTIONARY}, "Snapshot"): return _error
 	if state.content != content_fingerprint(): return "Save's physical item data is incompatible with this build"
 	if not _fields(state.run, {"id":TYPE_STRING,"next_sequence":TYPE_INT}, "Run"): return _error
 	if state.run.id.length() != 24 or not state.run.id.is_valid_hex_number(false) or state.run.next_sequence < 1:
@@ -120,6 +125,12 @@ func validate(state: Dictionary) -> String:
 	for id: String in state.items:
 		if not _fields(state.items[id], {"definition":TYPE_STRING,"contaminated":TYPE_BOOL}, "Item"): return _error
 		if id.is_empty() or Catalog.get_definition_by_id(StringName(state.items[id].definition)) == null or state.items[id].definition in ["loot_000034", "loot_000036"]: return "Unsupported item identity/definition"
+	var collection_error := _validate_collection_state(state)
+	if not collection_error.is_empty(): return collection_error
+	var projects := ProjectSnapshot.new()
+	var project_error := projects.validate(state.projects, state.timeline.elapsed, state.items, state.run.id + ":wing_seed_v1:", _seed_definition)
+	if not project_error.is_empty(): return project_error
+	var normal_bulk := 24 if projects.activations.has("carry_harness") else NORMAL_CARRY_BULK
 	var owners: Dictionary = {}
 	if not _fields(state.carry, {"slots":TYPE_ARRAY,"selected":TYPE_INT,"max_bulk":TYPE_INT}, "Carrying"): return _error
 	var bulk := 0
@@ -131,7 +142,7 @@ func validate(state: Dictionary) -> String:
 	var selected: int = state.carry.selected
 	# The slot records normal capacity. Kitchen can lower the pickup limit
 	# without invalidating items that already belong to the carried bundle.
-	if bulk > NORMAL_CARRY_BULK or state.carry.max_bulk != NORMAL_CARRY_BULK \
+	if bulk > normal_bulk or state.carry.max_bulk != normal_bulk \
 			or (selected == -1 and not owners.is_empty()) \
 			or (selected != -1 and (selected < 0 or selected >= state.carry.slots.size() or state.carry.slots[selected].is_empty())):
 		return "Invalid carrying selection/capacity"
@@ -145,25 +156,30 @@ func validate(state: Dictionary) -> String:
 		if path.contains("..") or path.begins_with("/"): return "Invalid storage owner path"
 		var storage_error := _validate_surface(state.surfaces[path], state.items, owners)
 		if not storage_error.is_empty(): return path + ": " + storage_error
-	var collection_error := _validate_collection_state(state)
-	if not collection_error.is_empty(): return collection_error
 	var expedition := ExpeditionSnapshot.new()
-	var expedition_error := expedition.validate(state.expeditions, state.run, state.timeline.elapsed, state.items, _seed_definition)
+	var expedition_error := expedition.validate(state.expeditions, state.run, state.timeline.elapsed, state.items, _seed_definition, projects)
 	if not expedition_error.is_empty(): return expedition_error
 	# The expedition owner validates both provision and Medical consumption receipts.
 	var terminal := expedition.spent.duplicate()
+	for id: String in projects.receipts:
+		if terminal.has(id): return "Duplicated Project and Expedition consumption"
+		terminal[id] = projects.receipts[id]
 	var disposal_error := _validate_disposals(state, terminal)
 	if not disposal_error.is_empty(): return disposal_error
 	var kitchen_error := KitchenSnapshot.new().validate(state.kitchen, state.timeline.elapsed, state.items,
-		terminal, state.run.id + ":wing_seed_v1:", _seed_definition)
+		terminal, state.run.id + ":wing_seed_v1:", _seed_definition, projects)
 	if not kitchen_error.is_empty(): return kitchen_error
 	var fuel := FuelSnapshot.new()
 	var fuel_error := fuel.validate(state.fuel, state.timeline.elapsed, state.items,
-		terminal, state.run.id + ":wing_seed_v1:", _seed_definition)
+		terminal, state.run.id + ":wing_seed_v1:", _seed_definition, projects)
 	if not fuel_error.is_empty(): return fuel_error
+	project_error = projects.validate_work(state.projects.attempts, state.timeline.elapsed, fuel.powered_spans)
+	if not project_error.is_empty(): return project_error
 	terminal.make_read_only()
-	var receiving_error := _validate_receiving(state, owners, expedition, terminal, fuel.normal_freight_through)
+	var receiving_error := _validate_receiving(state, owners, expedition, terminal, fuel.normal_freight_through, 3 if projects.activations.has("expanded_staging") else 2)
 	if not receiving_error.is_empty(): return receiving_error
+	var ledger_error := Ledger.new().validate(state)
+	if not ledger_error.is_empty(): return ledger_error
 	if owners.size() != state.items.size(): return "Unowned physical item in save"
 	if not _fields(state.player, {"transform":TYPE_TRANSFORM3D,"camera":TYPE_TRANSFORM3D,"pitch":TYPE_FLOAT,
 		"velocity":TYPE_VECTOR3,"ladder":TYPE_STRING,"ladder_yaw":TYPE_FLOAT,"ladder_anchor":TYPE_VECTOR2,"suppressed_ladders":TYPE_ARRAY}, "Player"): return _error
@@ -199,15 +215,18 @@ func _validate_disposals(state: Dictionary, terminal: Dictionary) -> String:
 	var seed_prefix: String = state.run.id + ":wing_seed_v1:"
 	var previous := 0.0
 	for receipt: Variant in disposal.receipts:
-		if not _fields(receipt, {"item_id": TYPE_STRING, "definition_id": TYPE_STRING, "at": TYPE_FLOAT}, "Disposal receipt"):
+		if not _fields(receipt, {"item_id": TYPE_STRING, "definition_id": TYPE_STRING, "at": TYPE_FLOAT, "raw": TYPE_INT, "contaminated": TYPE_BOOL}, "Disposal receipt"):
 			return _error
 		var id: String = receipt.item_id
 		if id.is_empty() or state.items.has(id) or terminal.has(id):
 			return "Missing or multiply owned disposal identity: " + id
 		if not is_finite(receipt.at) or receipt.at < previous or receipt.at > state.timeline.elapsed:
 			return "Invalid disposal time: " + id
-		if Catalog.get_definition_by_id(StringName(receipt.definition_id)) == null:
-			return "Unknown disposal definition: " + id
+		var definition := Catalog.get_definition_by_id(StringName(receipt.definition_id))
+		if definition == null: return "Unknown disposal definition: " + id
+		var item := ItemInstance.new(definition, id)
+		item.contaminated = receipt.contaminated
+		if receipt.raw != item.get_utility_value(): return "Invalid discarded Utility: " + id
 		if id.begins_with(seed_prefix) and receipt.definition_id != _seed_definition(id.trim_prefix(seed_prefix)):
 			return "Disposal receipt differs from its authored seed: " + id
 		terminal[id] = receipt
@@ -290,7 +309,7 @@ func _batch_states(receiving: Dictionary) -> Array:
 	return all
 
 func _validate_receiving(state: Dictionary, owners: Dictionary, expedition: RefCounted, terminal: Dictionary,
-		normal_freight_through: float) -> String:
+		normal_freight_through: float, queue_limit: int) -> String:
 	var receiving: Dictionary = state.receiving
 	var away: Dictionary = state.expeditions.away_cargo
 	var items: Dictionary = state.items
@@ -332,7 +351,7 @@ func _validate_receiving(state: Dictionary, owners: Dictionary, expedition: RefC
 	var deposited: Dictionary = {}
 	for batch_state: Dictionary in manager.batches:
 		deposited[batch_state.batch_id] = true
-	if manager.queue.size() > 2 or (manager.active.is_empty() and not manager.queue.is_empty()) or deposited.size() != manager.queue.size() + (0 if manager.active.is_empty() else 1):
+	if manager.queue.size() > queue_limit or (manager.active.is_empty() and not manager.queue.is_empty()) or deposited.size() != manager.queue.size() + (0 if manager.active.is_empty() else 1):
 		return "Invalid deposited capacity"
 	var queue_ids: Dictionary = {}
 	if not manager.active.is_empty() and not deposited.has(manager.active): return "Missing active batch"
@@ -342,7 +361,7 @@ func _validate_receiving(state: Dictionary, owners: Dictionary, expedition: RefC
 	for team: String in receiving.admission.returns:
 		if not _fields(receiving.admission.returns[team], {"team_id":TYPE_STRING,"batch_id":TYPE_STRING,"status":TYPE_STRING_NAME}, "Return status shape"): return _error
 	var pending_teams: Dictionary = {}
-	if not receiving.admission.pending.is_empty() and manager.queue.size() < 2:
+	if not receiving.admission.pending.is_empty() and manager.queue.size() < queue_limit:
 		return "Awaiting Lift cargo left a deposited slot free"
 	for pending: Dictionary in receiving.admission.pending:
 		if not receiving.admission.returns.has(pending.team) or pending_teams.has(pending.team) or deposited.has(pending.batch.batch_id): return "Invalid awaiting return owner"
@@ -383,6 +402,8 @@ func _validate_lift(cycle: Variant, active: LootBatch, elapsed: float, expeditio
 	for value: float in [cycle.elapsed, cycle.duration, cycle.warning_elapsed]:
 		if not is_finite(value) or value < 0.0: return "Invalid lift phase time"
 	if not is_finite(cycle.shutter_y): return "Invalid shutter pose"
+	if phase == ReceivingLiftCycle.State.OPEN and cycle.shutter_y != _authored_shutter_y("Open"):
+		return "Presented cargo requires the fully open shutter pose"
 	if active != null and active.is_drained() != (phase == ReceivingLiftCycle.State.CLOSING or cycle.departing):
 		return "Lift phase/drained cargo mismatch"
 	var turnaround: float = cycle.last_turnaround_at
@@ -395,18 +416,18 @@ func _validate_lift(cycle: Variant, active: LootBatch, elapsed: float, expeditio
 				or due != eligible_at + FuelConfig.EMERGENCY_WAIT or eligible_at <= normal_freight_through:
 			return "Invalid emergency freight start deadline or power"
 		if cycle.elapsed != 0.0 or cycle.duration != 0.0 or cycle.warning_elapsed != 0.0 \
-				or cycle.shutter_y != _authored_closed_shutter_y():
+				or cycle.shutter_y != _authored_shutter_y("Closed"):
 			return "Emergency freight must wait with the shutter closed and no cycle underway"
 		for entry: LootBatchEntry in active.entries:
 			if not entry.remaining_in_batch:
 				return "Emergency freight waiting to start has released cargo"
 	return ""
 
-func _authored_closed_shutter_y() -> float:
+func _authored_shutter_y(marker: String) -> float:
 	var scene: SceneState = (load(WING_PATH) as PackedScene).get_state()
-	const CLOSED_MARKER := "ReceivingLiftInstallation/ShutterPoseMarkers/Closed"
+	var path := "ReceivingLiftInstallation/ShutterPoseMarkers/" + marker
 	for index in scene.get_node_count():
-		if String(scene.get_node_path(index)).trim_prefix("./") != CLOSED_MARKER:
+		if String(scene.get_node_path(index)).trim_prefix("./") != path:
 			continue
 		for property in scene.get_node_property_count(index):
 			if scene.get_node_property_name(index, property) == &"transform":

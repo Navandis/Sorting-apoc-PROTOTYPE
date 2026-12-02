@@ -2,6 +2,7 @@ extends RefCounted
 
 const Config = preload("res://gameplay/kitchen/kitchen_test_config.gd")
 
+signal supply_spent(lane: String, raw: int)
 signal changed
 signal notice(message: String)
 
@@ -14,6 +15,9 @@ var _first_at := 0
 var _last_at := 0
 var _next_at := 0
 var _event_index := 0
+var chef_from_event := 0
+var _timing_seed: int
+var _amount_seed: int
 var _timing := RandomNumberGenerator.new()
 var _amount := RandomNumberGenerator.new()
 var _clock: RefCounted
@@ -27,6 +31,8 @@ func _init(clock: RefCounted, other_consumer_has_spent: Callable = Callable()) -
 
 func initialize(timing_seed: int, amount_seed: int) -> void:
 	assert(_first_at == 0)
+	_timing_seed = timing_seed
+	_amount_seed = amount_seed
 	_timing.seed = timing_seed
 	_amount.seed = amount_seed
 	_first_at = _timing.randi_range(Config.INTERVAL.x, Config.INTERVAL.y)
@@ -63,6 +69,8 @@ func settle_due() -> void:
 		boundary = next_boundary_at()
 
 func _add_demand(proposed: Vector2i, at: int, event_index: int) -> Vector2i:
+	if chef_from_event > 0 and event_index >= chef_from_event:
+		proposed = Config.chef_proposal(proposed, event_index)
 	var admitted := Config.clip(proposed, Config.CAP - total_outstanding(), event_index)
 	if admitted == Vector2i.ZERO:
 		return admitted
@@ -146,6 +154,10 @@ func _commit(item: ItemInstance, quote: Dictionary) -> void:
 		_opening_event = 0
 		_opened_at = 0
 		_overdue = false
+	supply_spent.emit(quote.lane, quote.applied + quote.wasted)
+
+func activate_chef() -> void:
+	chef_from_event = _event_index + 1
 
 func capture_state() -> Dictionary:
 	var obligation := {}
@@ -153,10 +165,14 @@ func capture_state() -> Dictionary:
 		obligation = {"opening_event": _opening_event, "opened_at": _opened_at, "overdue": _overdue,
 			"issued": _issued, "outstanding": outstanding}
 	return {"config": Config.capture(), "first_at": _first_at, "last_at": _last_at, "next_at": _next_at,
-		"event_index": _event_index, "timing_state": _timing.state, "amount_state": _amount.state,
+		"event_index": _event_index, "chef_from_event": chef_from_event,
+		"timing_seed": _timing_seed, "amount_seed": _amount_seed, "timing_state": _timing.state, "amount_state": _amount.state,
 		"obligation": obligation, "receipts": _receipts.values().duplicate(true)}
 
 func restore_state(state: Dictionary) -> void:
+	_timing_seed = state.timing_seed
+	_amount_seed = state.amount_seed
+	chef_from_event = state.chef_from_event
 	_first_at = state.first_at
 	_last_at = state.last_at
 	_next_at = state.next_at

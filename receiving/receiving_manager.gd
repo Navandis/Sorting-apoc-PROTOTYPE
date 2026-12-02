@@ -9,6 +9,7 @@ signal deposit_rejected(batch_id: String)
 signal contents_changed
 
 var _active_batch_id: String = ""
+var queue_capacity := MAX_QUEUED_BATCHES
 var _queued_batch_ids: Array[String] = []
 var _deposited_batches: Dictionary = {}
 
@@ -45,7 +46,7 @@ func get_deposit_eligibility(batch: LootBatch) -> DepositEligibility:
 
 
 func has_deposit_capacity() -> bool:
-	return _active_batch_id.is_empty() or _queued_batch_ids.size() < MAX_QUEUED_BATCHES
+	return _active_batch_id.is_empty() or _queued_batch_ids.size() < queue_capacity
 
 
 func deposit_batch(batch: LootBatch, commit_handover: Callable = Callable()) -> bool:

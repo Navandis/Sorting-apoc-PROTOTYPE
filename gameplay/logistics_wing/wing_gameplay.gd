@@ -16,6 +16,10 @@ const FuelOperations := preload("res://gameplay/fuel/fuel_operations.gd")
 const FuelPanel := preload("res://gameplay/fuel/fuel_panel.gd")
 const FuelLighting := preload("res://gameplay/fuel/fuel_lighting.gd")
 const MedicalPanel := preload("res://gameplay/medical/medical_recovery_panel.gd")
+const Projects = preload("res://gameplay/technical_room/technical_room_operations.gd")
+const ProjectPanel = preload("res://gameplay/technical_room/technical_room_panel.gd")
+const Ledger = preload("res://gameplay/run/supply_ledger.gd")
+const TECHNICAL_MESH := "Environment/Greybox/Proxies/WorkshopInterface/Mesh"
 const FUEL_STATION := "ReceivingSetDressing/CollisionProxies/ElectricalCabinetMovement"
 const KITCHEN_MESH := "Environment/Greybox/Proxies/KitchenInterface/Mesh"
 const MEDICAL_MESH := "Environment/Greybox/Proxies/MedicalInterface/Mesh"
@@ -35,6 +39,9 @@ var kitchen: RefCounted
 var kitchen_panel: CanvasLayer
 var fuel: RefCounted
 var fuel_panel: CanvasLayer
+var projects: RefCounted
+var ledger: RefCounted
+var technical_panel: CanvasLayer
 var medical_panel: CanvasLayer
 var _medical_sign: Label3D
 var _fuel_lighting: RefCounted
@@ -58,20 +65,33 @@ func configure_continue(state: Dictionary) -> void:
 	run_timeline = Timeline.new()
 	run_timeline.restore_state(state.timeline)
 	_configure_services()
+	projects.restore_state(state.projects)
+	ledger.restore_state(state.ledger)
 	fuel.restore_state(state.fuel)
 	collection_goal = Goal.new(state.goal.target)
 	collection_goal.restore_state(state.goal)
 
 func _configure_services() -> void:
+	ledger = Ledger.new()
 	expeditions = ExpeditionOperations.new(run_identity, run_timeline.clock)
 	incinerator = IncineratorOperations.new(run_timeline.clock,
-		func(id: String): return expeditions.has_spent_item(id) or kitchen.has_spent_item(id) or fuel.has_spent_item(id))
+		func(id: String): return expeditions.has_spent_item(id) or kitchen.has_spent_item(id) or fuel.has_spent_item(id) or projects.has_spent_item(id))
 	kitchen = KitchenOperations.new(run_timeline.clock,
-		func(id: String): return expeditions.has_spent_item(id) or incinerator.has_spent_item(id) or fuel.has_spent_item(id))
+		func(id: String): return expeditions.has_spent_item(id) or incinerator.has_spent_item(id) or fuel.has_spent_item(id) or projects.has_spent_item(id))
 	fuel = FuelOperations.new(run_timeline.clock, func(id: String):
-		return expeditions.has_spent_item(id) or incinerator.has_spent_item(id) or kitchen.has_spent_item(id))
+		return expeditions.has_spent_item(id) or incinerator.has_spent_item(id) or kitchen.has_spent_item(id) or projects.has_spent_item(id))
 	expeditions.other_consumer_has_spent = func(id: String):
-		return incinerator.has_spent_item(id) or kitchen.has_spent_item(id) or fuel.has_spent_item(id)
+		return incinerator.has_spent_item(id) or kitchen.has_spent_item(id) or fuel.has_spent_item(id) or projects.has_spent_item(id)
+	projects = Projects.new(run_timeline.clock, fuel, func(id: String):
+		return expeditions.has_spent_item(id) or incinerator.has_spent_item(id) or kitchen.has_spent_item(id) or fuel.has_spent_item(id))
+	expeditions.project_rules = projects.rules
+	fuel.rules_at_commit = func(): return projects.rules().size()
+	projects.completed.connect(_project_completed)
+	projects.material_spent.connect(ledger.record_spent.bind("Technical Room"))
+	expeditions.supply_spent.connect(ledger.record_spent)
+	kitchen.supply_spent.connect(ledger.record_spent.bind("Kitchen"))
+	fuel.supply_spent.connect(ledger.record_spent.bind("Bunker Fuel"))
+	incinerator.discarded.connect(ledger.record_discarded)
 
 func _enter_tree() -> void:
 	if run_identity != null:
@@ -91,15 +111,18 @@ func _enter_tree() -> void:
 
 func _ready() -> void:
 	if run_timeline != null:
-		run_timeline.bind($ReceivingRuntime, expeditions, kitchen, fuel)
+		run_timeline.bind($ReceivingRuntime, expeditions, kitchen, fuel, projects)
+		$ReceivingRuntime.lift_cycle.presentation_committed = ledger.present
 		if run_timeline.error.is_empty():
 			_bind_collection()
-	for station: Array in [["MedicalInterface", "Medical"], ["KitchenInterface", "Kitchen"], ["DispatchWorkSurface", "Dispatch"]]:
+	for station: Array in [["MedicalInterface", "Medical"], ["KitchenInterface", "Kitchen"], ["DispatchWorkSurface", "Dispatch"], ["WorkshopInterface", "Technical Room"]]:
 		var proxy := get_node_or_null("Environment/Greybox/Proxies/" + station[0])
 		if proxy != null:
 			var label := Label3D.new()
 			label.text = station[1] + "\nService inactive"
-			if station[1] == "Dispatch" and expeditions != null:
+			if station[1] == "Technical Room" and $Player.technical_room_station != null:
+				label.text = "Technical Room\n[F] View Projects"
+			elif station[1] == "Dispatch" and expeditions != null:
 				label.text = "Dispatch\n[F] Prepare expedition"
 			elif station[1] == "Kitchen" and $Player.kitchen_station != null:
 				label.text = "Kitchen\n[F] Open service"
@@ -131,7 +154,11 @@ func _bind_collection() -> void:
 	if player.medical_station == null:
 		_collection_error = "Medical frontage could not initialize"
 		return
-	player.carried_items.max_bulk = RunSnapshot.NORMAL_CARRY_BULK
+	player.technical_room_station = _bind_service_frontage(TECHNICAL_MESH, "TechnicalRoomInteraction")
+	if player.technical_room_station == null:
+		_collection_error = "Technical Room frontage could not initialize"
+		return
+	_apply_project_capacities()
 	player.sprint_allowed = kitchen.sprint_allowed
 	player.carried_items.capacity_for_normal = kitchen.effective_capacity
 	kitchen.changed.connect(player.carried_items.capacity_changed.emit)
@@ -172,6 +199,24 @@ func _bind_service_frontage(path: NodePath, station_name: String) -> StaticBody3
 	mesh.add_child(station)
 	return station
 
+func _apply_project_capacities() -> void:
+	$Player.carried_items.max_bulk = 24 if projects.has_completed("carry_harness") else RunSnapshot.NORMAL_CARRY_BULK
+	$Player.ground_speed_scale = 1.10 if projects.has_completed("quick_feet") else 1.0
+	fuel.capacity = 80.0 if projects.has_completed("fuel_tank_refitting") else fuel.Config.CAPACITY
+	$ReceivingRuntime.receiving_manager.queue_capacity = 3 if projects.has_completed("expanded_staging") else ReceivingManager.MAX_QUEUED_BATCHES
+
+func _project_completed(id: String) -> void:
+	_apply_project_capacities()
+	if id == "resourceful_chef":
+		kitchen.activate_chef()
+	if id == "carry_harness":
+		$Player.carried_items.capacity_changed.emit()
+	if id == "expanded_staging":
+		$ReceivingRuntime.return_admission.settle_admission()
+		$ReceivingRuntime.lift_cycle.readout_changed.emit()
+	if id in ["packmules", "local_knowledge", "fieldcraft", "route_planning", "word_of_mouth"]:
+		expeditions.refresh_project_rules()
+
 func _apply_fuel_lighting() -> void:
 	_fuel_lighting.apply(fuel.lighting_multiplier())
 
@@ -202,10 +247,23 @@ func _attach_collection_hud() -> void:
 	_collection_hud.goal = collection_goal
 	_collection_hud.clock = run_timeline.clock
 	_collection_hud.kitchen = kitchen
+	_collection_hud.projects = projects
 	add_child(_collection_hud)
 
 func _attach_service_panels() -> void:
 	var player := $Player
+	technical_panel = ProjectPanel.new()
+	technical_panel.name = "TechnicalRoomPanel"
+	technical_panel.operations = projects
+	technical_panel.ledger = ledger
+	technical_panel.carry = player.carried_items
+	technical_panel.station_reachable = player.can_reach_technical_room
+	technical_panel.pause_owner = get_parent()
+	add_child(technical_panel)
+	player.technical_room_requested.connect(func():
+		if _can_open_service_panel():
+			technical_panel.open_panel())
+	technical_panel.panel_toggled.connect(_on_service_panel_toggled)
 	player.dispatch_station = get_node("Environment/Greybox/Proxies/DispatchWorkSurface/StaticBody3D")
 	dispatch_panel = DispatchPanel.new()
 	dispatch_panel.name = "DispatchPanel"
@@ -276,7 +334,8 @@ func _service_panel_open() -> bool:
 		or (incinerator_panel != null and incinerator_panel.is_open()) \
 		or (kitchen_panel != null and kitchen_panel.is_open()) \
 		or (fuel_panel != null and fuel_panel.is_open()) \
-		or (medical_panel != null and medical_panel.is_open())
+		or (medical_panel != null and medical_panel.is_open()) \
+		or (technical_panel != null and technical_panel.is_open())
 
 func _on_service_panel_toggled() -> void:
 	if _service_panel_open():
@@ -297,6 +356,8 @@ func sync_player_input(paused: bool) -> void:
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if blocked else Input.MOUSE_MODE_CAPTURED
 
 func close_service_layer() -> bool:
+	if technical_panel != null and technical_panel.close_top():
+		return true
 	if medical_panel != null and medical_panel.close_top():
 		return true
 	if fuel_panel != null and fuel_panel.close_top():

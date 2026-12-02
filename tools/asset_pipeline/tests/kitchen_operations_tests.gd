@@ -22,7 +22,9 @@ func run() -> void:
 	quit(0 if failures == 0 else 1)
 
 func test_generation(config: GDScript) -> void:
-	for total in range(60, 81):
+	check(config.chef_proposal(Vector2i(25, 25), 1) == Vector2i(23, 22) and config.chef_proposal(Vector2i(25, 25), 2) == Vector2i(22, 23),
+		"Chef rounds the combined proposal once and alternates the tied remainder")
+	for total in range(45, 61):
 		var bounds: Vector2i = config.food_bounds(total)
 		for food in range(total + 1):
 			var hydration := total - food
@@ -30,6 +32,8 @@ func test_generation(config: GDScript) -> void:
 				"feasible split exactly matches the 1.25 ratio for %d/%d" % [food, hydration])
 		for food in range(bounds.x, bounds.y + 1):
 			var proposed := Vector2i(food, total - food)
+			var reduced: Vector2i = config.chef_proposal(proposed, 1)
+			check(reduced.x + reduced.y == roundi(total * 0.9), "Chef takes 90% of each revised total, rounded once")
 			for room: int in [0, 1, 2, 30, total - 1, total, 150]:
 				var clipped: Vector2i = config.clip(proposed, room, 1)
 				var admitted := mini(total, room)
@@ -44,7 +48,7 @@ func test_generation(config: GDScript) -> void:
 	rng.seed = 13019
 	reference.seed = rng.seed
 	for draw in range(100):
-		var total := reference.randi_range(60, 80)
+		var total := reference.randi_range(45, 60)
 		var food := reference.randi_range(ceili(4.0 * total / 9), floori(5.0 * total / 9))
 		check(config.draw_proposal(rng) == Vector2i(food, total - food) and rng.state == reference.state,
 			"proposal uses a uniform total followed by one uniform feasible split")
@@ -147,10 +151,14 @@ func test_schedule(script: GDScript) -> void:
 	var carry := CarriedItems.new()
 	root.add_child(carry)
 	var previous := 0.0
+	var amounts := RandomNumberGenerator.new()
+	amounts.seed = 3205
+	var timing := RandomNumberGenerator.new()
+	timing.seed = 1501
 	var expedition_rng := RandomNumberGenerator.new()
 	for event in range(1, 7):
 		var due: float = blocked.next_boundary_at()
-		check(due >= previous + 180 and due <= previous + 300 and due == paid.next_boundary_at(),
+		check(due == previous + timing.randi_range(240, 360) and due == paid.next_boundary_at(),
 			"same timing stream picks the same bounded integer timestamp")
 		clock.elapsed = due
 		if event == 1:
@@ -171,6 +179,15 @@ func test_schedule(script: GDScript) -> void:
 			expedition_rng.randi()
 		if event > 3:
 			check(blocked.outstanding.x + blocked.outstanding.y == 105, "fully capped event issues nothing")
+		var baseline: Vector2i = script.Config.draw_proposal(amounts)
+		if event == 1:
+			check(blocked.outstanding == baseline, "first unmodified request matches the seeded baseline")
+			var existing: Vector2i = paid.outstanding
+			paid.activate_chef()
+			check(paid.outstanding == existing, "unlocking Chef preserves the existing obligation")
+		else:
+			check(paid.outstanding == script.Config.chef_proposal(baseline, event),
+				"each newly issued request uses Chef on the same seeded baseline draw")
 		if paid.outstanding.x > 0:
 			submit(paid, carry, "Food", 100)
 		submit(paid, carry, "Hydration", 100)

@@ -81,7 +81,7 @@ func test_live_panel() -> void:
 	check(not wing.incinerator_panel.is_open() and not wing.dispatch_panel.is_open(), "other service panels cannot share input")
 	var first_at: int = kitchen.capture_state().first_at
 	timeline.advance(first_at - timeline.clock.elapsed)
-	check(kitchen.outstanding.x + kitchen.outstanding.y in range(60, 81) and kitchen.sprint_allowed()
+	check(kitchen.outstanding.x + kitchen.outstanding.y in range(45, 61) and kitchen.sprint_allowed()
 		and timeline.error.is_empty(), "live Kitchen issues demand at a timeline-only boundary and grants grace")
 	check(panel._balances.text.contains("Food %d" % kitchen.outstanding.x)
 		and panel._balances.text.contains("Hydration %d" % kitchen.outstanding.y), "the live panel shows both admitted lane balances")

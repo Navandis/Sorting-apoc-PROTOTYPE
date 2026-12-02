@@ -152,7 +152,7 @@ func test_simultaneous_boundary() -> void:
 	var timing_seed := -1
 	for seed in range(10000):
 		rng.seed = seed
-		if rng.randi_range(180, 300) == 240:
+		if rng.randi_range(Kitchen.Config.INTERVAL.x, Kitchen.Config.INTERVAL.y) == 240:
 			timing_seed = seed
 			break
 	if not check(timing_seed >= 0, "seeded Kitchen grace can expire at the first Fuel threshold"):

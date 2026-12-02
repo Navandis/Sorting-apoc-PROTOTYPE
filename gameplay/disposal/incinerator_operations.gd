@@ -1,6 +1,8 @@
 extends RefCounted
 
 ## A disposal receipt is terminal ownership evidence. The machine keeps no items.
+signal discarded(lane: String, raw: int)
+
 var warning_shown := false
 
 var _clock: RefCounted
@@ -30,8 +32,9 @@ func incinerate(carry: CarriedItems, expected: ItemInstance, has_access: Callabl
 			_receipts[expected.instance_id] = {
 				"item_id": expected.instance_id,
 				"definition_id": String(expected.definition.item_id),
-				"at": _clock.elapsed,
-			},
+				"at": _clock.elapsed, "raw": expected.get_utility_value(), "contaminated": expected.contaminated,
+			}
+			discarded.emit(expected.get_storage_category(), expected.get_utility_value()),
 		func(): return _valid_selection(carry, expected, has_access))
 	_transaction_active = false
 	return accepted

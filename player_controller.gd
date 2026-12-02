@@ -4,6 +4,7 @@ signal dispatch_requested
 signal incinerator_requested
 signal kitchen_requested
 signal fuel_requested
+signal technical_room_requested
 signal medical_requested
 
 @export var move_speed: float = 4.0
@@ -69,6 +70,8 @@ var dispatch_station: StaticBody3D
 var incinerator_station: StaticBody3D
 var kitchen_station: StaticBody3D
 var fuel_station: StaticBody3D
+var ground_speed_scale := 1.0
+var technical_room_station: StaticBody3D
 var medical_station: StaticBody3D
 var sprint_allowed: Callable
 var _require_e_release := false
@@ -150,6 +153,8 @@ func _unhandled_input(event: InputEvent) -> void:
 			elif can_reach_kitchen():
 				kitchen_requested.emit()
 				get_viewport().set_input_as_handled()
+			elif can_reach_technical_room():
+				technical_room_requested.emit()
 			elif can_reach_medical():
 				medical_requested.emit()
 				get_viewport().set_input_as_handled()
@@ -218,7 +223,7 @@ func _step_normal_movement(
 	else:
 		velocity.y = -0.1
 
-	var speed: float = move_speed
+	var speed: float = move_speed * ground_speed_scale
 	if sprint_pressed and (not sprint_allowed.is_valid() or sprint_allowed.call()):
 		speed *= sprint_multiplier
 
@@ -598,6 +603,11 @@ func _update_interaction_target() -> void:
 		_interaction_prompt.text = "[F] OPEN KITCHEN"
 		_interaction_prompt.visible = true
 		return
+	if can_reach_technical_room():
+		_set_aim_dot_color(DOT_PLACE)
+		_interaction_prompt.text = "[F] OPEN TECHNICAL ROOM"
+		_interaction_prompt.visible = true
+		return
 	if can_reach_medical():
 		_set_aim_dot_color(DOT_PLACE)
 		_interaction_prompt.text = "[F] OPEN MEDICAL"
@@ -667,6 +677,10 @@ func can_reach_incinerator() -> bool:
 
 func can_reach_kitchen() -> bool:
 	return _looks_at_station(kitchen_station, collision_mask)
+
+
+func can_reach_technical_room() -> bool:
+	return _looks_at_station(technical_room_station, collision_mask)
 
 
 func can_reach_medical() -> bool:

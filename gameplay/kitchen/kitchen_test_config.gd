@@ -1,8 +1,8 @@
 extends RefCounted
 
-const REVISION := 2
-const INTERVAL := Vector2i(180, 300)
-const PROPOSAL := Vector2i(60, 80)
+const REVISION := 3
+const INTERVAL := Vector2i(240, 360)
+const PROPOSAL := Vector2i(45, 60)
 const GRACE_SECONDS := 60
 const UTILITY_PER_POINT := 3
 const MAX_LOSS := 35
@@ -23,6 +23,10 @@ static func draw_proposal(rng: RandomNumberGenerator) -> Vector2i:
 	var bounds := food_bounds(total)
 	var food := rng.randi_range(bounds.x, bounds.y)
 	return Vector2i(food, total - food)
+
+static func chef_proposal(proposed: Vector2i, event_index: int) -> Vector2i:
+	var reduced := roundi((proposed.x + proposed.y) * 0.9)
+	return clip(proposed, reduced, event_index)
 
 static func clip(proposed: Vector2i, headroom: int, event_index: int) -> Vector2i:
 	var total := proposed.x + proposed.y

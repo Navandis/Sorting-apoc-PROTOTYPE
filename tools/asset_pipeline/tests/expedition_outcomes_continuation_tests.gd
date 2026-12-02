@@ -15,8 +15,8 @@ func _initialize() -> void:
 	call_deferred("run")
 
 func run() -> void:
-	check(Snapshot.SCHEMA == 12 and Snapshot.new().validate({"schema": 11}).contains("snapshot is preserved"),
-		"schema 11 is preserved behind the confirmed New Run boundary")
+	check(Snapshot.SCHEMA == 13 and Snapshot.new().validate({"schema": 12}).contains("snapshot is preserved"),
+		"schema 12 is preserved behind the confirmed New Run boundary")
 	test_live_continuation()
 	test_reactive_treatment()
 	if is_instance_valid(shell):

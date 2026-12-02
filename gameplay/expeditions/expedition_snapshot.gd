@@ -15,9 +15,11 @@ var _waiting: Array[String] = []
 var _run: Dictionary
 var _elapsed: float
 var _seed_definition: Callable
+var _projects: RefCounted
 var _pool: Dictionary
 
-func validate(state: Dictionary, run: Dictionary, elapsed: float, items: Dictionary, seed_definition: Callable) -> String:
+func validate(state: Dictionary, run: Dictionary, elapsed: float, items: Dictionary, seed_definition: Callable, projects: RefCounted = null) -> String:
+	_projects = projects
 	if not _shape(state, {"config": TYPE_DICTIONARY, "ready": TYPE_INT, "rng_state": TYPE_INT,
 			"draft": TYPE_DICTIONARY, "journeys": TYPE_DICTIONARY, "away_cargo": TYPE_DICTIONARY,
 			"medical": TYPE_DICTIONARY, "medical_receipts": TYPE_ARRAY}):
@@ -43,7 +45,7 @@ func validate(state: Dictionary, run: Dictionary, elapsed: float, items: Diction
 	var draft_id: Variant = draft.loadout.get("id")
 	if not draft_id is String or (not draft_id.is_empty() and (not _valid_id(draft_id) or _journeys.has(draft_id))):
 		return "Invalid formed preparation identity"
-	var draft_bulk := _validate_loadout(draft.loadout, draft_id, draft.members, elapsed, items)
+	var draft_bulk := _validate_loadout(draft.loadout, draft_id, draft.members, elapsed, items, _projects.activations.size() if _projects != null else 0)
 	if draft_bulk < 0 or draft_id.is_empty() != draft.loadout.spent.is_empty():
 		return "Invalid preparation receipts or formation"
 	var away := {}
@@ -54,8 +56,12 @@ func validate(state: Dictionary, run: Dictionary, elapsed: float, items: Diction
 		var trip: Variant = _journeys[id]
 		if not _valid_journey(trip):
 			return "Invalid expedition timing, status or destination: " + id
-		var bulk := _validate_loadout(trip.loadout, id, trip.members, trip.departed_at, items)
-		if bulk < 0 or not _valid_outcome(trip, id, trip.members * Config.BULK_PER_MEMBER - bulk):
+		if not _valid_revision(trip.get("departure_revision"), trip.departed_at) or (trip.status == Ops.COMPLETE and \
+				(not _valid_revision(trip.get("admission_revision"), trip.handover_at) or trip.admission_revision < trip.departure_revision)) \
+				or (trip.status != Ops.COMPLETE and trip.get("admission_revision") != -1):
+			return "Invalid committed Project rules: " + id
+		var bulk := _validate_loadout(trip.loadout, id, trip.members, trip.departed_at, items, trip.departure_revision)
+		if bulk < 0 or not _valid_outcome(trip, id, Config.raw_capacity(trip.members, _rules(trip.departure_revision)) - bulk):
 			return "Invalid expedition supply or outcome commitment: " + id
 		if trip.status == Ops.AWAY and not trip.batch_id.is_empty():
 			away[trip.batch_id] = true
@@ -70,12 +76,14 @@ func validate(state: Dictionary, run: Dictionary, elapsed: float, items: Diction
 	ids.sort_custom(func(a: String, b: String): return Ops.sequence(a) < Ops.sequence(b))
 	var destination_returns := {}
 	var previous_departure := 0.0
+	var previous_revision := 0
 	for id: String in ids:
 		var trip: Dictionary = _journeys[id]
-		if _formed_at(trip) < previous_departure or trip.departed_at < destination_returns.get(trip.destination, 0.0):
+		if trip.departure_revision < previous_revision or _formed_at(trip) < previous_departure or trip.departed_at < destination_returns.get(trip.destination, 0.0):
 			return "Overlapping destination occupancy or invalid preparation order"
 		destination_returns[trip.destination] = trip.return_at
 		previous_departure = trip.departed_at
+		previous_revision = trip.departure_revision
 	if not draft_id.is_empty() and not ids.is_empty():
 		if Ops.sequence(draft_id) <= Ops.sequence(ids.back()) or draft.loadout.spent[0].at < previous_departure:
 			return "Formed preparation predates a later departure"
@@ -84,6 +92,12 @@ func validate(state: Dictionary, run: Dictionary, elapsed: float, items: Diction
 		return personnel_error
 	_waiting.sort_custom(_earlier_return)
 	return ""
+
+func _valid_revision(revision: Variant, at: float) -> bool:
+	return _projects.valid_revision(revision, at) if _projects != null else revision is int and revision == 0
+
+func _rules(revision: int) -> Array:
+	return _projects.rules(revision) if _projects != null else []
 
 func _valid_count(count: int) -> bool:
 	return count >= 1 and count <= Config.MAX_MEMBERS
@@ -120,7 +134,7 @@ func _valid_outcome(trip: Dictionary, id: String, capacity: int) -> bool:
 		if not seed_value is int or seed_value < 0 or seed_value > 0xffffffff:
 			return false
 	var expected := Outcomes.resolve(trip.members, trip.loadout.credited, capacity,
-		Array(trip.destination.split("|")), trip.seeds, _pool)
+		Array(trip.destination.split("|")), trip.seeds, _pool, _rules(trip.departure_revision))
 	for field: String in expected:
 		if trip[field] != expected[field]:
 			return false
@@ -207,9 +221,9 @@ func _validate_medical(state: Dictionary, handovers: Array[String], items: Dicti
 
 func _admit_patients(medical: RefCounted, id: String) -> void:
 	var trip: Dictionary = _journeys[id]
-	medical.admit_injured(id, trip.originals, trip.handover_at)
+	medical.admit_injured(id, trip.originals, trip.handover_at, _rules(trip.admission_revision))
 
-func _validate_loadout(loadout: Dictionary, id: String, members: int, until: float, items: Dictionary) -> int:
+func _validate_loadout(loadout: Dictionary, id: String, members: int, until: float, items: Dictionary, final_revision: int) -> int:
 	if not _shape(loadout, {"id": TYPE_STRING, "destination": TYPE_STRING, "targets": TYPE_DICTIONARY,
 			"credited": TYPE_DICTIONARY, "spent": TYPE_ARRAY, "closed": TYPE_BOOL, "result": TYPE_DICTIONARY}):
 		return -1
@@ -221,6 +235,7 @@ func _validate_loadout(loadout: Dictionary, id: String, members: int, until: flo
 		credited[lane] = 0
 	var bulk := 0
 	var previous := 0.0
+	var previous_revision := 0
 	for receipt: Variant in loadout.spent:
 		if not _shape(receipt, {"item_id": TYPE_STRING, "definition_id": TYPE_STRING, "lane": TYPE_STRING,
 				"raw": TYPE_INT, "applied": TYPE_INT, "wasted": TYPE_INT, "bulk": TYPE_INT,
@@ -241,10 +256,12 @@ func _validate_loadout(loadout: Dictionary, id: String, members: int, until: flo
 		var applied := mini(raw, targets[receipt.lane] - credited[receipt.lane])
 		bulk += definition.bulk
 		if applied <= 0 or receipt.applied != applied or receipt.raw != raw or receipt.wasted != raw - applied \
-				or bulk > members * Config.BULK_PER_MEMBER:
+				or not _valid_revision(receipt.get("projects"), receipt.at) or receipt.projects < previous_revision or receipt.projects > final_revision \
+				or bulk > Config.raw_capacity(members, _rules(receipt.projects)):
 			return -1
 		credited[receipt.lane] += applied
 		previous = receipt.at
+		previous_revision = receipt.projects
 		spent[receipt.item_id] = receipt
 	var full := credited == targets
 	var result := {}

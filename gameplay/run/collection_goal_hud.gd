@@ -4,6 +4,10 @@ const KitchenPanel = preload("res://gameplay/kitchen/kitchen_panel.gd")
 
 var goal: RefCounted
 var clock: RefCounted
+var projects: RefCounted
+var _project_status: Label
+var _project_notice: Label
+var _project_notice_until := -1.0
 var kitchen: RefCounted
 var _time: Label
 var _result: Label
@@ -61,6 +65,19 @@ func _ready() -> void:
 		kitchen.changed.connect(_refresh_kitchen)
 		kitchen.notice.connect(_show_kitchen_notice)
 		_refresh_kitchen()
+	if projects != null:
+		_project_status = Label.new()
+		column.add_child(_project_status)
+		_project_notice = Label.new()
+		_project_notice.modulate = Color(0.57, 1.0, 0.68)
+		column.add_child(_project_notice)
+		_project_notice.hide()
+		projects.changed.connect(_refresh_project)
+		projects.completed.connect(func(id: String):
+			_project_notice.text = "Completed  •  " + projects.Catalog.title(id)
+			_project_notice_until = clock.elapsed + 10.0
+			_project_notice.show())
+		_refresh_project()
 	goal.changed.connect(_refresh_totals)
 	_refresh_totals()
 	_process(0.0)
@@ -70,9 +87,16 @@ func _process(_delta: float) -> void:
 	var whole := int(elapsed)
 	if whole != _displayed_second:
 		_displayed_second = whole
+		_refresh_project()
+		if _project_notice != null and elapsed >= _project_notice_until:
+			_project_notice.hide()
 		_time.text = "Collection  •  Active " + clock.time_text(elapsed)
 		if kitchen != null and kitchen.deadline_at() != 0 and kitchen.sprint_allowed():
 			_refresh_kitchen()
+
+func _refresh_project() -> void:
+	if _project_status != null:
+		_project_status.text = "Projects  •  " + projects.status_text()
 
 func _refresh_totals() -> void:
 	for category: String in goal.CATEGORIES:
